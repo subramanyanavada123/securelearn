@@ -159,12 +159,13 @@ function feedsPage() {
   else body = h('div', { class: 'feedgrid' }, FEED_ALL.filter(f => FeedV.f === 'all' || (FeedV.f === 'pick' ? f.pick : f.cat === FeedV.f)).map(feedCard));
   const week = NewsV.items.filter(it => it.date > Date.now() - 7 * 864e5).length;
   return [
-    h('section', { class: 'hero' },
-      h('span', { class: 'eyebrow' }, 'Reading · ' + FEED_ALL.length + ' sources · ranked for this course'),
+    h('section', { class: S.classic ? 'hero' : 'hero frhero' },
+      h('span', { class: 'eyebrow' }, (S.classic ? 'Reading · ' : 'Stay current · ') + FEED_ALL.length + ' sources · ranked for this course'),
       h('h1', null, 'What changed this week'),
-      h('p', null, 'The attacks in these labs change every month. This page pulls the sources that report them first, ranks what is hot for this course (fresh, on-topic, and covered by several sources), and links each story to the module it updates.')),
+      S.classic ? h('p', null, 'The attacks in these labs change every month. This page pulls the sources that report them first, ranks what is hot for this course (fresh, on-topic, and covered by several sources), and links each story to the module it updates.') : null),
+    S.classic ? null : frNewsTabs(FeedTab.t),
     newsStatus(),
-    h('div', { class: 'seg bigseg newstabs', role: 'group', 'aria-label': 'View' },
+    !S.classic ? null : h('div', { class: 'seg bigseg newstabs', role: 'group', 'aria-label': 'View' },
       tab('hot', 'Hot now', 'ranked for this course'), tab('new', 'Latest', week + ' stories this week'), tab('src', 'Sources', FEED_ALL.length + ' feeds · OPML')),
     h('div', { class: 'seg filterbar', role: 'group', 'aria-label': 'Filter' }, filters.map(([k, t]) =>
       h('button', { type: 'button', 'aria-pressed': String(FeedV.f === k), onclick: () => { FeedV.f = k; App.viewKey = null; rerender(); } }, t))),

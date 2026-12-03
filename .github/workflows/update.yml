@@ -25,13 +25,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: npm run news
+      - run: npm run vetted
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run pack
       - run: npm test
       - name: Save only the data and download files
         run: |
           git config user.name "$(git log -1 --format=%an)"
           git config user.email "$(git log -1 --format=%ae)"
-          git add app/js/fresh-data.js app/js/news-data.js app/pack .claude-plugin app/js/pack-data.js
+          git add app/js/vetted-data.js app/js/fresh-data.js app/js/news-data.js app/pack .claude-plugin app/js/pack-data.js
           git diff --cached --quiet && exit 0
           git commit -m "Daily update of alerts and news"
           git push

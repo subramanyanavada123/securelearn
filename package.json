@@ -11,6 +11,7 @@
     "feeds": "node scripts/import-opml.mjs",
     "news": "node scripts/pull-news.mjs",
     "fresh": "node scripts/pull-fresh.mjs",
+    "vetted": "node scripts/pull-vetted.mjs",
     "pack": "node scripts/build-pack.mjs",
     "fresh:health": "node scripts/fresh-health.mjs"
   },

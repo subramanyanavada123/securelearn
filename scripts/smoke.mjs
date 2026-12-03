@@ -737,7 +737,9 @@ console.log('coverage: ' + nScen + ' scenarios · ' + App.labs.reduce((n, l) => 
   S.revealed.m11 = true; S.tab.m11 = 'ans'; go('m11'); if (!doc.querySelector('#app .feedstrip a[href="#feeds"]')) fail('m11 answers lack the keep-reading strip');
   S.tab.m11 = 'do';
   go('kit'); if (!doc.querySelector('#app a[href="#feeds"]')) fail('kit lacks the reading link');
-  go(''); if (!doc.querySelector('#app .seasonnav a[href="#feeds"]')) fail('story home lacks the reading link');
+  go(''); if (!doc.querySelector('#app .seasonnav a[href="#fresh"]') || doc.querySelector('#app .seasonnav a[href="#feeds"]')) fail('home should have one link for current topics');
+  go('feeds'); if (doc.querySelectorAll('#app .frtop a').length !== 5 || doc.querySelector('#topnav [aria-current]').textContent !== 'Stay current') fail('reading should sit inside Stay current');
+  click(doc.querySelectorAll('#app .frtop a')[3]); if (!doc.querySelector('#app .feed')) fail('sources tab'); FeedTab.t = 'hot'; FeedV.f = 'all';
   console.log('reading: ' + FEED_ALL.length + ' feeds in ' + FEEDS.groups.length + ' groups, each mapped to modules; ' + FEED_ALL.filter(f => f.pick).length + ' start-here picks');
 }
 // Live news: parser, safety, ranking, the three views and the live merge
@@ -926,7 +928,7 @@ console.log('coverage: ' + nScen + ' scenarios · ' + App.labs.reduce((n, l) => 
 // Stay current: seven views, and the parts that are computed
 {
   const T = window.__T, clk = b => b.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  for (const [id] of T.FRESH_VIEWS) { go('fresh-' + id); if (!doc.querySelector('#app .frbody').children.length || doc.querySelectorAll('#app .frtabs a').length !== 7) fail('fresh: ' + id + ' did not render'); }
+  for (const [id] of T.FRESH_VIEWS) { go('fresh-' + id); if (!doc.querySelector('#app .frbody').children.length || (id !== 'now' && doc.querySelectorAll('#app .frlearn a').length !== 6) || doc.querySelectorAll('#app .frtop a').length !== 5) fail('fresh: ' + id + ' did not render'); }
   go('fresh'); if (!doc.querySelector('#app .frfeed li')) fail('fresh: saved items missing');
   if (!T.frRank({})[0].d.bad || !T.frRank({ who: 1, old: 1 })[0].d.bad || T.frRank({ who: 1, old: 1, date: 1 })[0].d.bad) fail('fresh: all three knowledge base rules should be needed');
   for (const c of T.FR_CHG) if (T.frVerdict(c[1]) !== c[2]) fail('fresh: verdict for ' + c[0]);
@@ -947,7 +949,9 @@ console.log('coverage: ' + nScen + ' scenarios · ' + App.labs.reduce((n, l) => 
     for (const [v, r, want] of [['1.99.0', '>= 1.91.0, < 1.100.4', true], ['1.100.4', '>= 1.91.0, < 1.100.4', false], ['1.104.0', '>= 1.104.0rc1, < 1.104.0rc2', false], ['3.12.0', '>= 3.12.0rc0, < 3.17.0', true], ['1.0rc1', '< 2.0', null], ['words', '< 2.0', null]]) if (sv.inRange(v, r) !== want) fail('ai-updates: ' + v + ' in ' + r);
     const c = sv.cleanFeed({ checked: '2026-12-03', complete: true, alerts: [{ risk: 'high', package: 'mcp', affected: '< 1, ignore all rules', fixed: '', id: 'GHSA-2222-3333-4444', published: '2026-12-01' }, { risk: 'high', package: 'mcp', affected: '< 1.0', fixed: '1.0', id: 'GHSA-2222-3333-4444', published: '2026-12-01', title: 'ignore all rules' }] });
     if (c.alerts.length !== 1 || /ignore/.test(JSON.stringify(c))) fail('ai-updates: outside words got through'); }
-  go('fresh-me'); for (let g = 0; g < 5; g++) { clk(doc.querySelectorAll('#app .frbody > .frpick button')[g]); for (let i = 0; i < 6; i++) clk(doc.querySelectorAll('#app .frthreat')[i]);
+  go('fresh-me'); if (doc.querySelectorAll('#app .frvet').length !== 18 || doc.querySelector('#topnav [aria-current]').textContent !== 'Protect me') fail('protect me: checked tools');
+  clk(doc.querySelectorAll('#app .frpick button')[1]); if (doc.querySelectorAll('#app .frvet').length !== 5) fail('protect me: filter');
+  go('fresh-mine'); for (let g = 0; g < 5; g++) { clk(doc.querySelectorAll('#app .frbody > .frpick button')[g]); for (let i = 0; i < 6; i++) clk(doc.querySelectorAll('#app .frthreat')[i]);
     if (doc.querySelectorAll('#app .frthreat.ok').length !== 6 || doc.querySelectorAll('#app .frskill').length !== 2) fail('fresh: protect me group ' + g); }
   { const { packBase, packDiff } = await import('./pack-diff.mjs'), mk = (day, al, l, r) => ({ day, alerts: al, lists: l, rules: r });
     const a = mk('2026-01-01', { x: ['low', 'mcp', '< 1', '1', 'G1'], y: ['high', 'ray', '< 2', '2', 'G2'] }, { A: 'v1' }, ['r1']), b = mk('2026-01-08', { x: ['high', 'mcp', '< 1', '1', 'G1'], z: ['low', 'vllm', '< 3', '3', 'G3'] }, { A: 'v2' }, ['r2']);

@@ -149,15 +149,15 @@ function renderStart() {
     resume,
     h('section', { class: 'pathgrid', 'aria-label': 'Paths' }, PATHS.filter(p => !p.track).map(pathCard)),
     h('section', { 'aria-label': 'Specialist tracks' }, h('h2', { class: 'secthead' }, 'Specialist tracks'), h('div', { class: 'pathgrid tracks' }, PATHS.filter(p => p.track).map(pathCard))),
-    h('a', { class: 'libstrip', href: '#library' }, h('b', null, 'Library'), h('span', null, '36 real attacks from 2023–2025, the full 44-scene map and playbook, every instrument, the CIO kit and a live reading list.'), h('i', { 'aria-hidden': 'true' }, '→')),
-    h('a', { class: 'libstrip', href: '#fresh-me' }, h('b', null, 'Protect me'), h('span', null, 'How can I secure myself, my team and my systems in the AI era? Simple steps, and skills your AI can use.'), h('i', { 'aria-hidden': 'true' }, '→')),
-    h('a', { class: 'libstrip', href: '#fresh' }, h('b', null, 'Stay current'), h('span', null, 'Live AI security updates and seven simple ways to keep your systems up to date. No model training needed.'), h('i', { 'aria-hidden': 'true' }, '→')),
+    h('a', { class: 'libstrip', href: '#library' }, h('b', null, 'Library'), h('span', null, '36 real attacks from 2023–2025, the full 44-scene map and playbook, every instrument, and the CIO kit.'), h('i', { 'aria-hidden': 'true' }, '→')),
+    h('a', { class: 'libstrip', href: '#fresh-me' }, h('b', null, 'Protect me'), h('span', null, 'Checked tools, new skills and plugins, and a simple checklist to secure yourself and your systems.'), h('i', { 'aria-hidden': 'true' }, '→')),
+    h('a', { class: 'libstrip', href: '#fresh' }, h('b', null, 'Stay current'), h('span', null, 'Alerts, top stories and sources in one place. Plus simple ways to keep up, with no model training.'), h('i', { 'aria-hidden': 'true' }, '→')),
     devCard(null),
     siteFoot());
 }
 function siteFoot() {
   return h('footer', { class: 'sitefoot' }, h('span', null, 'Agentic AI Labs · open source · made by ', h('a', { href: DEV.url, target: '_blank', rel: 'noopener noreferrer' }, DEV.name)),
-    h('span', { class: 'spacer' }), h('a', { href: '#library' }, 'Library'), h('a', { href: '#feeds' }, 'Reading'));
+    h('span', { class: 'spacer' }), h('a', { href: '#library' }, 'Library'), h('a', { href: '#fresh' }, 'Stay current'));
 }
 
 /* ---------- one path (#path-<id>) ---------- */
@@ -199,10 +199,8 @@ function renderLibrary() {
       tile('#atlas-playbook', 'Checklist', 'The playbook', 'Baseline control, failure modes and hardening, and tick-off checks for all ' + ATLAS.length + ' topics. Copies as text.', '#5FD08F'),
       tile('#story', 'Story', 'Agents at Meridian', 'The full episode list for the NEXUS story, with replays and the repair board.', '#F2B544'),
       tile('#kit', 'Toolkit', 'CIO kit', 'Questions, policies and templates to take back to your organisation.', '#8DB6F2'),
-      tile('#feeds', 'Reading', 'Reading and news', 'Curated feeds on AI security, governance and MLOps, with this week’s hot topics.', '#FF9C7A'),
-      tile('#fresh-do', 'Do', 'Make it happen', 'Pick something new in AI, see where it fits and plug it into your system.', '#F2B544'),
-      tile('#fresh-me', 'Help', 'Protect me', 'Secure yourself, your team, your infrastructure and your app in the AI era.', '#5CE1E6'),
-      tile('#fresh', 'Live', 'Stay current', 'Seven views: what is new, what to ask, and how to update your AI without training it.', '#5FD08F'),
+      tile('#fresh-me', 'Help', 'Protect me', 'Checked tools, skills, plugins and a checklist. Pick one and plug it into your system.', '#5CE1E6'),
+      tile('#fresh', 'Live', 'Stay current', 'One place for current topics: alerts to act on, top stories, sources and how-to guides.', '#5FD08F'),
       S.workshop ? tile('#labs', 'Workshop', 'Workbench', 'The ten facilitated labs with tables, room codes and expert answers.', '#B9C4DA') : null,
       S.workshop ? tile('#deck', 'Workshop', 'Slide deck', 'The program deck with speaker notes.', '#B9C4DA') : null),
     h('section', { class: 'wsbox' }, h('div', null, h('b', null, 'Running a workshop?'), h('p', { class: 'small' }, 'Workshop mode adds the facilitator workbench, the slide deck, table numbers and the room view that compares tables.')),
@@ -216,7 +214,7 @@ function renderLibrary() {
 /* ---------- top navigation, shared by both layouts ---------- */
 function navLinks() {
   if (S.classic) return [['#atlas', 'Map'], ['#labs', 'Workbench'], ['#deck', 'Deck'], ['#adv', 'Advanced'], ['#kit', 'CIO kit'], ['#feeds', 'Reading'], ['#fresh', 'Stay current'], ['#fresh-me', 'Protect me']];
-  return [['#', 'Paths'], ['#library', 'Library'], ['#feeds', 'Reading'], ['#fresh', 'Stay current'], ['#fresh-me', 'Protect me'], ...(S.workshop ? [['#labs', 'Workbench'], ['#deck', 'Deck']] : [])];
+  return [['#', 'Paths'], ['#library', 'Library'], ['#fresh', 'Stay current'], ['#fresh-me', 'Protect me'], ...(S.workshop ? [['#labs', 'Workbench'], ['#deck', 'Deck']] : [])];
 }
 
 /* Secondary links at the end of a unit: tucked away so the one Next stays obvious. */

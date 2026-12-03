@@ -38,6 +38,12 @@ The first view checks for news, AI software alerts (GitHub advisories) and updat
 
 **Set up once:** (1) push to GitHub; (2) in GitHub, Settings → Actions → General → Workflow permissions, choose *Read and write*; (3) optional, in Vercel, import the repo (GitHub Pages works without it, but has no shared check); (4) in GitHub, Actions → *Daily update* → *Run workflow* and check it turns green. A red run means a source, a test or the save failed. If `main` is protected, let the workflow push or the save will fail. Optional: set `GITHUB_TOKEN` in Vercel for a higher limit.
 
+Reading (`#feeds`) is part of Stay current in the new version; the classic version keeps it separate.
+
+### Protect me (`#fresh-me`)
+
+Four tabs: checked tools, skills (`#fresh-get`), Make it happen (`#fresh-do`) and a checklist (`#fresh-mine`). `npm run vetted` checks each tool in `scripts/vetted.json` on GitHub for four facts: maintained, same owner, clear license, updated in 6 months. The tools themselves are not run.
+
 ### Make it happen (`#fresh-do`)
 
 Pick one of eight plans, see what is new, what you gain, where it fits, the test and the undo, then hand it to an AI tool. `app/pack/ai-make-it-happen/` is a second, optional plugin: a skill and a small MCP server (`server.mjs`, no dependencies, MCP 2026-07-28 and older). Other tools run it from `app/pack/ai-make-it-happen-<version>.tgz`. The server reads `app/pack/feed.json` and checks every field again. After changing `server.mjs` or `recipes.json`, raise the version in `package.json`, `plugin.json` and `server.mjs`, then run `npm pack` there into `app/pack/` and keep the old `.tgz`.
@@ -46,7 +52,7 @@ Pick one of eight plans, see what is new, what you gain, where it fits, the test
 
 Every file can be read on the page before downloading. `app/pack/history.json` keeps 35 daily copies, and the page and files list what changed since a week ago (or since the oldest copy until there is a week of history), including changes to the AI's instructions.
 
-Nine read-only skills, plus a guide, an agent and a Claude Code plugin. A tool switch shows how to use them in Claude Code, the Claude app, Codex, Cursor, GitHub Copilot, Gemini CLI or any chat. Eight skills are written by hand in `scripts/skills/`; the ninth holds the alerts. `#fresh-me` (*Protect me*) is a checklist that points people to the right skill. `npm run pack` builds them from the saved alerts; the daily update runs it. Downloaded files are copies. The plugin can update itself: `/plugin marketplace add subramanyanavada123/securelearn`, then `/plugin install ai-security-updates@agentic-ai-labs`, then turn on auto-update in `/plugin` → Marketplaces. Because an AI reads these files, only checked names, versions, ids and dates go in, never outside text.
+Nine read-only skills, plus a guide, an agent and a Claude Code plugin. A tool switch shows how to use them in Claude Code, the Claude app, Codex, Cursor, GitHub Copilot, Gemini CLI or any chat. Eight skills are written by hand in `scripts/skills/`; the ninth holds the alerts. `#fresh-mine` is a checklist that points people to the right skill. `npm run pack` builds them from the saved alerts; the daily update runs it. Downloaded files are copies. The plugin can update itself: `/plugin marketplace add subramanyanavada123/securelearn`, then `/plugin install ai-security-updates@agentic-ai-labs`, then turn on auto-update in `/plugin` → Marketplaces. Because an AI reads these files, only checked names, versions, ids and dates go in, never outside text.
 
 The Claude artifact does not update from GitHub; republish it to refresh its saved copy.
 

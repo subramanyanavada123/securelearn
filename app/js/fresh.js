@@ -1,5 +1,5 @@
 'use strict';
-/* #fresh: Stay current. Seven views in plain words for people who run or
+/* #fresh: Stay current. News to act on, plus six how-to views, in plain words for people who run or
    oversee AI but do not build it. View 1 checks live sources while open.
    Checklist dates and the last visit live in S.fresh. */
 
@@ -83,11 +83,11 @@ function frNow() {
 function frPick(opts, v, fn, cls) { return h('div', { class: 'seg frpick ' + (cls || ''), role: 'group' }, opts.map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(v === k), onclick: () => { fn(k); rerender(); } }, t))); }
 
 /* ---------- 2 the loop ---------- */
-const FR_LOOP = [['Notice', 'Something changed.', 'A new attack, a software fix, a new rule, or a new model.', 'Open view 1 each week.'],
+const FR_LOOP = [['Notice', 'Something changed.', 'A new attack, a software fix, a new rule, or a new model.', 'Open “For you to act on” each week.'],
   ['Sort', 'Does it touch us?', 'Compare it with your list of AI tools, data and owners.', 'No list? Make that first.'],
-  ['Choose', 'What is the smallest fix?', 'Block an action, update a document, or ask the vendor.', 'Use view 3.'],
+  ['Choose', 'What is the smallest fix?', 'Block an action, update a document, or ask the vendor.', 'Use “No retraining”.'],
   ['Change', 'Who makes the change?', 'One named owner and one date. Keep a way to undo it.', 'Write down the old setting.'],
-  ['Test', 'Did it work?', 'Try the attack safely. Check that normal work still works.', 'Use view 6.']];
+  ['Test', 'Did it work?', 'Try the attack safely. Check that normal work still works.', 'Use “Test changes”.']];
 function frLoop() {
   const i = FreshV.loop, x = FR_LOOP[i];
   return [h('div', { class: 'frring' }, FR_LOOP.map((s2, k) => h('button', { type: 'button', class: 'frnode' + (k === i ? ' on' : ''), 'aria-pressed': String(k === i), onclick: () => { FreshV.loop = k; rerender(); } }, h('i', null, String(k + 1)), h('b', null, s2[0])))),
@@ -228,7 +228,7 @@ function frSkillCard(x) {
 }
 function frSkills() { return [{ id: 'ai-security-updates', title: 'Software alerts', group: 'team', ask: 'Check if our AI tools are up to date.', text: PACK.skill + '\n\n' + PACK.latest }, ...PACK.skills]; }
 function frGetPage() {
-  return [h('section', { class: 'hero frhero' }, h('a', { class: 'back', href: '#fresh' }, '← Stay current'), h('span', { class: 'eyebrow' }, 'Security skills'), h('h1', null, 'Let your AI help you stay secure')),
+  return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Protect me'), h('h1', null, 'Let your AI help you stay secure')), frMeTabs('get'),
     h('section', { class: 'frbody' }, frToolPick(),
       Date.now() - PACK.at > 7 * 864e5 ? h('p', { class: 'frold' }, '⚠ The software alerts are over a week old.') : null,
       h('div', { class: 'frdl' }, frSkills().map(frSkillCard)),
@@ -248,7 +248,7 @@ const FR_ME = { me: ['Me and my family', 'protect-me', [['A fake voice asks for 
   soc: ['My security team', 'ai-soc-check', [['An agent uses a tool nobody asked for', 'Record every tool call'], ['Private data goes somewhere new', 'Alarm on new places'], ['A poisoned page becomes the answer', 'Record what the AI read'], ['A model key is stolen', 'Alarm on sudden use'], ['An agent acts for the wrong person', 'Record who it acted for'], ['An attack starts and nobody is ready', 'Practise the first hour']]] };
 function frMePage() {
   const f = frState(), r = FR_ME[f.who] ? f.who : 'me', [, skill, rows] = FR_ME[r], on = (f.me = f.me || {}), n = rows.filter((_, i) => on[r + i]).length;
-  return [h('section', { class: 'hero frhero' }, h('a', { class: 'back', href: '#' }, '← Home'), h('span', { class: 'eyebrow' }, 'Protect me'), h('h1', null, 'How can I secure myself in the AI era?')),
+  return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Protect me'), h('h1', null, 'How can I secure myself in the AI era?')), frMeTabs('mine'),
     h('section', { class: 'frbody' }, h('span', { class: 'label' }, '1 · What do you want to protect?'), frPick(Object.entries(FR_ME).map(([k, v]) => [k, v[0]]), r, k => { f.who = k; persist(); }),
       h('span', { class: 'label', 'aria-live': 'polite' }, '2 · Tap what you already do. ' + n + ' of 6 in place'),
       h('div', { class: 'frbar frmebar' }, h('i', { style: 'width:' + n / 6 * 100 + '%' })),
@@ -274,7 +274,7 @@ function frPlanText(r) {
 function frDoPage() {
   const f = frState(), all = PACK.how.recipes, r = all.find(x => x.id === f.goal) || all[0], st = FreshV.stage || 0, t = frTool(), [how, code] = FR_PLUG[t[0]];
   const say = [r.now, r.gain, r.where + ' · ' + r.who + ' · about ' + r.time, r.test, r.undo][st];
-  return [h('section', { class: 'hero frhero' }, h('a', { class: 'back', href: '#fresh' }, '← Stay current'), h('span', { class: 'eyebrow' }, 'Make it happen'), h('h1', null, 'See what is new. Plug it in.')),
+  return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Protect me'), h('h1', null, 'See what is new. Plug it in.')), frMeTabs('do'),
     h('section', { class: 'frbody' }, h('span', { class: 'label' }, '1 · What do you want to do?'),
       h('div', { class: 'frgrid frgoals' }, all.map(x => h('button', { type: 'button', class: 'frthreat' + (x === r ? ' ok' : ''), 'aria-pressed': String(x === r), onclick: () => { f.goal = x.id; FreshV.stage = 0; commit(); } }, h('b', null, x.title), h('span', null, x.time + ' · ' + x.who)))),
       h('span', { class: 'label' }, '2 · Tap each part to understand it'),
@@ -289,18 +289,42 @@ function frDoPage() {
       h('p', { class: 'small' }, 'The connector needs Node 18 or newer. It only downloads a public alert list and changes nothing. Your AI tool makes the changes, so read each one before you say yes. At work, ask IT first.'))];
 }
 
+/* ---------- shared tabs: one place for news, one for tools ---------- */
+function frTabs(tabs, on, label) { return h('nav', { class: 'frtabs frtop', 'aria-label': label }, tabs.map(([href, t, k, fn]) => h('a', { href, 'aria-current': k === on ? 'page' : null, onclick: fn || null }, t))); }
+function frNewsTabs(on) {
+  const go = t => () => { FeedTab.t = t; if (t === 'src') FeedV.f = 'pick'; App.viewKey = null; if (location.hash === '#feeds') rerender(); };
+  return frTabs([['#fresh', 'For you to act on', 'now'], ['#feeds', 'Top stories', 'hot', go('hot')], ['#feeds', 'All stories', 'new', go('new')], ['#feeds', 'Sources', 'src', go('src')], ['#fresh-loop', 'Learn how', 'learn']], on, 'Stay current');
+}
+function frMeTabs(on) { return frTabs([['#fresh-me', 'Checked tools', 'me'], ['#fresh-get', 'Skills', 'get'], ['#fresh-do', 'Make it happen', 'do'], ['#fresh-mine', 'My checklist', 'mine']], on, 'Protect me'); }
+const FR_NEED = { all: 'Everything', plug: 'Plugins and skills', test: 'Test my AI', block: 'Block bad messages', hide: 'Protect private data', scan: 'Check software', watch: 'Spot attacks' };
+const FR_VET = { ok: '✓ Passed', check: '! Look closer', no: '✕ Avoid' };
+function frVetPage() {
+  const need = FreshV.need2 || 'all', rank = { ok: 0, check: 1, no: 2 }, when = x => x.release || x.push;
+  const list = VETTED.items.filter(x => need === 'all' || x.group === need).sort((a, b) => rank[a.status] - rank[b.status] || when(b) - when(a)), n = k => VETTED.items.filter(x => x.status === k).length;
+  return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Protect me'), h('h1', null, 'Tools you can use, checked')), frMeTabs('me'),
+    h('section', { class: 'frbody' }, h('p', { class: 'frask' }, n('ok') + ' passed · ' + n('check') + ' need a closer look · ' + n('no') + ' to avoid · checked ' + newsAgo(VETTED.at)),
+      Date.now() - VETTED.at > 7 * 864e5 ? h('p', { class: 'frold' }, '⚠ These checks are over a week old.') : null,
+      frPick(Object.entries(FR_NEED), need, k => { FreshV.need2 = k; }),
+      h('div', { class: 'frdl frvets' }, list.map(x => h('article', { class: 'frcard frvet v-' + x.status }, h('span', { class: 'frmeta' }, FR_VET[x.status] + (Date.now() - x.release < 30 * 864e5 ? ' · New version' : '')), h('b', null, x.name), h('p', null, x.what),
+        x.why.length ? h('p', { class: 'frwhy' }, x.why.join(' · ')) : null,
+        h('span', { class: 'small' }, (x.tag ? x.tag + ' · ' : '') + (when(x) ? 'updated ' + newsAgo(when(x)) : 'no date') + (x.license ? ' · ' + x.license : '')),
+        h('a', { href: 'https://github.com/' + x.repo, target: '_blank', rel: 'noopener noreferrer' }, x.repo)))),
+      details('What “Passed” means', false, h('ul', null, ['It is still maintained.', 'It has not moved to a new owner.', 'It has a clear license.', 'It was updated in the last 6 months.'].map(t => h('li', null, t))), h('p', null, 'A computer checks these four facts on GitHub. We have not run these tools, and passing does not mean safe. Try a tool on a test copy first. At work, ask IT.')))];
+}
+
 /* ---------- page ---------- */
 const FR_HEAD = { now: 'What changed, and what should we ask?', loop: 'Five steps for every new threat', fix: 'Update your AI without training it', kb: 'Old pages give wrong answers', soc: 'You can’t catch what you don’t record', test: 'Test before you trust a change', habit: 'Make it a habit' };
 function freshPage(route) {
   if (route === 'fresh-get') return frGetPage();
-  if (route === 'fresh-me') return frMePage();
+  if (route === 'fresh-me') return frVetPage();
+  if (route === 'fresh-mine') return frMePage();
   if (route === 'fresh-do') return frDoPage();
   const id = FRESH_VIEWS.some(v => v[0] === route.slice(6)) ? route.slice(6) : 'now', i = FRESH_VIEWS.findIndex(v => v[0] === id), next = FRESH_VIEWS[i + 1];
   const body = { now: frNow, loop: frLoop, fix: frFix, kb: frKb, soc: frSoc, test: frTest, habit: frHabit }[id]();
-  return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Stay current · view ' + (i + 1) + ' of 7'), h('h1', null, FR_HEAD[id])),
-    h('nav', { class: 'frtabs', 'aria-label': 'Seven views' }, FRESH_VIEWS.map(([k, t], n) => h('a', { href: '#fresh-' + k, 'aria-current': k === id ? 'page' : null }, h('i', null, String(n + 1)), t))),
+  return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Stay current'), h('h1', null, FR_HEAD[id])),
+    frNewsTabs(i ? 'learn' : 'now'),
+    i ? h('nav', { class: 'frtabs frlearn', 'aria-label': 'Six how-to views' }, FRESH_VIEWS.slice(1).map(([k, t], n) => h('a', { href: '#fresh-' + k, 'aria-current': k === id ? 'page' : null }, h('i', null, String(n + 1)), t))) : null,
     h('section', { class: 'frbody' }, body),
-    h('a', { class: 'libstrip frgetlink', href: '#fresh-do' }, h('b', null, 'Make it happen'), h('span', null, 'Pick something new, see where it fits, and let your AI tool help you add it.'), h('i', { 'aria-hidden': 'true' }, '→')),
-    h('a', { class: 'libstrip frgetlink', href: '#fresh-get' }, h('b', null, 'Security skills'), h('span', null, 'Nine skills for your AI tool: people, infrastructure, code, SOC and more.'), h('i', { 'aria-hidden': 'true' }, '→')),
+    h('a', { class: 'libstrip frgetlink', href: '#fresh-me' }, h('b', null, 'Protect me'), h('span', null, 'Checked tools, skills and plugins you can use today.'), h('i', { 'aria-hidden': 'true' }, '→')),
     h('div', { class: 'btnrow end' }, next ? h('a', { class: 'btn primary', href: '#fresh-' + next[0] }, 'Next: ' + next[1] + ' →') : h('a', { class: 'btn primary', href: '#fresh-now' }, 'Back to what’s new'))];
 }

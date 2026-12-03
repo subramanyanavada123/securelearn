@@ -2314,3 +2314,4 @@ html[data-theme="light"] .devtxt .kicker { color: #0A66C2; }
 
 .frtool { display: grid; gap: 10px; } .frmebar { width: 100%; } .frmebar i { background: var(--good); } .frme b { font-size: 16px; } .frme { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .frgoals { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } .frsteps { margin: 0; padding-left: 26px; display: grid; gap: 6px; }
+.frtop a { font-size: 15px; } .frlearn a { padding: 6px 11px; font-size: 13px; } .frvet { border-left: 4px solid var(--good); } .frvet.v-check { border-left-color: var(--accent); } .frvet.v-no { border-left-color: var(--bad); } .frwhy { font-weight: 600; } .frvet a { color: var(--blue); font-size: 13px; overflow-wrap: anywhere; } .frvets { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }

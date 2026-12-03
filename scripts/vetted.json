@@ -1,0 +1,20 @@
+[
+["garak","NVIDIA/garak","test","Tries many known tricks on your chatbot"],
+["promptfoo","promptfoo/promptfoo","test","Tests prompts, agents and document search"],
+["PyRIT","microsoft/PyRIT","test","Attack-tests AI in a planned way"],
+["NeMo Guardrails","NVIDIA-NeMo/Guardrails","block","Adds safety rules around a chatbot"],
+["Purple Llama","meta-llama/PurpleLlama","block","Safety filters and tests from Meta"],
+["LLM Guard","protectai/llm-guard","block","Checks messages going in and out"],
+["Presidio","data-privacy-stack/presidio","hide","Finds and hides private details"],
+["Gitleaks","gitleaks/gitleaks","hide","Finds keys left in code"],
+["OSV-Scanner","google/osv-scanner","scan","Finds known problems in your software"],
+["Trivy","aquasecurity/trivy","scan","Checks containers, cloud settings and software"],
+["ModelScan","protectai/modelscan","scan","Looks for harmful code in model files"],
+["Agent Scan","snyk/agent-scan","plug","Checks agents, MCP connectors and skills"],
+["MCP Inspector","modelcontextprotocol/inspector","plug","Tests an MCP connector"],
+["Claude plugins","anthropics/claude-plugins-official","plug","Anthropic's own list of Claude Code plugins"],
+["Anthropic skills","anthropics/skills","plug","Ready-made skills from Anthropic"],
+["Trail of Bits skills","trailofbits/skills","plug","Security skills from a security company"],
+["Sigma rules","SigmaHQ/sigma","watch","Ready-made alarm rules"],
+["OpenTelemetry Collector","open-telemetry/opentelemetry-collector","watch","Collects records of what systems do"]
+]
