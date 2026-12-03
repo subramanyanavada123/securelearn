@@ -1,0 +1,37 @@
+# Once a day: pull the latest alerts and news, test, and save them to main.
+# Vercel redeploys on that commit if the repo is connected to it.
+# A failed run shows red in the Actions tab; GitHub can email you about it.
+name: Daily update
+on:
+  schedule:
+    - cron: '17 1 * * *' # 06:47 in India
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: daily-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run fresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm run news
+      - run: npm test
+      - name: Save only the two data files
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git add app/js/fresh-data.js app/js/news-data.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily update of alerts and news"
+          git push
+      - name: Turn red if sources stopped answering
+        run: npm run fresh:health

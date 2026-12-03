@@ -27,6 +27,7 @@ const pull = async f => {
 };
 
 const results = await Promise.all(feeds.map(async f => { const r = await pull(f); return r.items ? r : pull(f); }));  // one retry
+if (!results.some(r => r.items)) { console.error('news: every feed failed; keeping the old copy'); process.exit(1); }
 const items = [], failed = [];
 for (const { f, items: got, err } of results) {
   if (got) items.push(...got);

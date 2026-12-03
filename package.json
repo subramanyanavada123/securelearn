@@ -9,7 +9,9 @@
     "build": "node scripts/build-standalone.mjs",
     "test": "node scripts/check-syntax.mjs && node scripts/smoke.mjs",
     "feeds": "node scripts/import-opml.mjs",
-    "news": "node scripts/pull-news.mjs"
+    "news": "node scripts/pull-news.mjs",
+    "fresh": "node scripts/pull-fresh.mjs",
+    "fresh:health": "node scripts/fresh-health.mjs"
   },
   "devDependencies": {
     "jsdom": "24.1.3"

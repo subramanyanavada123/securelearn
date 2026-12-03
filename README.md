@@ -26,6 +26,20 @@ The Start page, every path page and the Library carry a card for connecting with
 
 The sections below describe the content the paths draw on, and the workshop features.
 
+## Stay current (`#fresh`)
+
+Seven views in plain words, for people who run or oversee AI but do not build it: what's new, what to do, how to update without training a model, knowledge base, SOC and SIEM, testing changes, and a routine. Code is in `app/js/fresh.js`.
+
+The first view checks for news, AI software alerts (GitHub advisories) and updates to MITRE ATLAS, garak and Sigma every 15 minutes while it is open. It tries three layers:
+
+1. **Vercel function** (`api/fresh.mjs`): one cached check shared by everyone, including all reading feeds. Any other host without it falls through to layer 2.
+2. **The browser itself**: GitHub allows 60 checks an hour per network and each check uses four, so a class on one network can run out.
+3. **Saved copy** (`fresh-data.js` and `news-data.js` in `app/js/`): refreshed daily by `.github/workflows/update.yml`. A warning shows when the information is over 3 days old.
+
+**Set up once:** (1) push to GitHub; (2) in GitHub, Settings → Actions → General → Workflow permissions, choose *Read and write*; (3) in Vercel, import the repo; (4) in GitHub, Actions → *Daily update* → *Run workflow* and check it turns green. A red run means a source, a test or the save failed. If `main` is protected, let the workflow push or the save will fail. Optional: set `GITHUB_TOKEN` in Vercel for a higher limit.
+
+The Claude artifact does not update from GitHub; republish it to refresh its saved copy.
+
 ## The story (`#story`, path 1)
 
 **Agents at Meridian** opens with the deck's challenge, *Approve Project NEXUS*: you vote on a launch, watch it fail hour by hour, then rebuild NEXUS through ten episodes, one per module. Every episode starts with a fail-first trap and its reveal, and a repair board on the home screen turns NEXUS's six failures green as you go. You are Meridian's new Head of AI Risk. Each episode is a sequence of single screens, with no scrolling. In each screen a character speaks, you make one decision, tap items on an animated diagram, sort cards one at a time, flip switches, or talk to a stakeholder live. Every choice shows its consequence and moves three meters: Safety, Trust and Speed. Each episode ends with stars and its key lessons. The detailed labs below are the facilitator's deep-dive workbench at `#labs`.

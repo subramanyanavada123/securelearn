@@ -218,19 +218,19 @@ App.render = function () {
   document.body.classList.remove('story');
   const app = document.getElementById('app'); const id = currentLabId(); const y = window.scrollY;
   const deckRoute = route === 'deck' || route.startsWith('deck-'); if (!deckRoute) App.deckJump = null;
-  const advRoute = route === 'adv' || route.startsWith('adv-'), kitRoute = route === 'kit' || route === 'feeds', feedsRoute = route === 'feeds', atlasRoute = route === 'atlas' || route.startsWith('atlas-');
+  const advRoute = route === 'adv' || route.startsWith('adv-'), kitRoute = route === 'kit' || route === 'feeds', feedsRoute = route === 'feeds', freshRoute = /^fresh(-\w+)?$/.test(route), atlasRoute = route === 'atlas' || route.startsWith('atlas-');
   if (!atlasRoute) atStop();
   App.deckNav = null;
   const active = document.activeElement && document.activeElement.id;
   let view;
-  try { view = deckRoute ? deckPage(route) : advRoute ? advPage(route) : atlasRoute ? atlasPage(route) : feedsRoute ? feedsPage() : kitRoute ? kitPage() : id ? labView(App.byId[id]) : home(); }
+  try { view = deckRoute ? deckPage(route) : advRoute ? advPage(route) : atlasRoute ? atlasPage(route) : freshRoute ? freshPage(route) : feedsRoute ? feedsPage() : kitRoute ? kitPage() : id ? labView(App.byId[id]) : home(); }
   catch (e) { console.error(e); view = [box('', h('h3', null, 'This lab could not load'), h('p', { class: 'sub' }, 'Clear its answers to start again.'), id ? h('button', { type: 'button', class: 'btn warn', onclick: () => { delete S.labs[id]; commit(); } }, 'Clear this lab') : null)]; }
   if (atlasRoute && pathCtx(route)) view = [pathBar(), view];
   app.replaceChildren(...[view].flat(Infinity).filter(Boolean));
-  const here = deckRoute ? 'deck' : advRoute || kitRoute || atlasRoute ? route : id || '';
+  const here = deckRoute ? 'deck' : advRoute || kitRoute || atlasRoute || freshRoute ? route : id || '';
   if (lastView === here) window.scrollTo(0, y); else window.scrollTo(0, 0);
   lastView = here;
-  const viewKey = (deckRoute ? 'deck' : advRoute || kitRoute || atlasRoute ? route : id || 'labs') + ':' + (id ? (S.tab[id] || 'do') : '');
+  const viewKey = (deckRoute ? 'deck' : advRoute || kitRoute || atlasRoute || freshRoute ? route : id || 'labs') + ':' + (id ? (S.tab[id] || 'do') : '');
   const fresh = viewKey !== App.viewKey;
   if (fresh) { App.viewKey = viewKey; app.classList.remove('fresh'); void app.offsetWidth; app.classList.add('fresh'); clearTimeout(App.freshT); App.freshT = setTimeout(() => app.classList.remove('fresh'), 1600); }
   Motion.after(app, fresh);

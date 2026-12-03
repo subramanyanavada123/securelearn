@@ -150,6 +150,7 @@ function renderStart() {
     h('section', { class: 'pathgrid', 'aria-label': 'Paths' }, PATHS.filter(p => !p.track).map(pathCard)),
     h('section', { 'aria-label': 'Specialist tracks' }, h('h2', { class: 'secthead' }, 'Specialist tracks'), h('div', { class: 'pathgrid tracks' }, PATHS.filter(p => p.track).map(pathCard))),
     h('a', { class: 'libstrip', href: '#library' }, h('b', null, 'Library'), h('span', null, '36 real attacks from 2023–2025, the full 44-scene map and playbook, every instrument, the CIO kit and a live reading list.'), h('i', { 'aria-hidden': 'true' }, '→')),
+    h('a', { class: 'libstrip', href: '#fresh' }, h('b', null, 'Stay current'), h('span', null, 'Live AI security updates and seven simple ways to keep your systems up to date. No model training needed.'), h('i', { 'aria-hidden': 'true' }, '→')),
     devCard(null),
     siteFoot());
 }
@@ -198,6 +199,7 @@ function renderLibrary() {
       tile('#story', 'Story', 'Agents at Meridian', 'The full episode list for the NEXUS story, with replays and the repair board.', '#F2B544'),
       tile('#kit', 'Toolkit', 'CIO kit', 'Questions, policies and templates to take back to your organisation.', '#8DB6F2'),
       tile('#feeds', 'Reading', 'Reading and news', 'Curated feeds on AI security, governance and MLOps, with this week’s hot topics.', '#FF9C7A'),
+      tile('#fresh', 'Live', 'Stay current', 'Seven views: what is new, what to ask, and how to update your AI without training it.', '#5FD08F'),
       S.workshop ? tile('#labs', 'Workshop', 'Workbench', 'The ten facilitated labs with tables, room codes and expert answers.', '#B9C4DA') : null,
       S.workshop ? tile('#deck', 'Workshop', 'Slide deck', 'The program deck with speaker notes.', '#B9C4DA') : null),
     h('section', { class: 'wsbox' }, h('div', null, h('b', null, 'Running a workshop?'), h('p', { class: 'small' }, 'Workshop mode adds the facilitator workbench, the slide deck, table numbers and the room view that compares tables.')),
@@ -210,8 +212,8 @@ function renderLibrary() {
 
 /* ---------- top navigation, shared by both layouts ---------- */
 function navLinks() {
-  if (S.classic) return [['#atlas', 'Map'], ['#labs', 'Workbench'], ['#deck', 'Deck'], ['#adv', 'Advanced'], ['#kit', 'CIO kit'], ['#feeds', 'Reading']];
-  return [['#', 'Paths'], ['#library', 'Library'], ['#feeds', 'Reading'], ...(S.workshop ? [['#labs', 'Workbench'], ['#deck', 'Deck']] : [])];
+  if (S.classic) return [['#atlas', 'Map'], ['#labs', 'Workbench'], ['#deck', 'Deck'], ['#adv', 'Advanced'], ['#kit', 'CIO kit'], ['#feeds', 'Reading'], ['#fresh', 'Stay current']];
+  return [['#', 'Paths'], ['#library', 'Library'], ['#feeds', 'Reading'], ['#fresh', 'Stay current'], ...(S.workshop ? [['#labs', 'Workbench'], ['#deck', 'Deck']] : [])];
 }
 
 /* Secondary links at the end of a unit: tucked away so the one Next stays obvious. */
