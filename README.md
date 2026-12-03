@@ -36,7 +36,13 @@ The first view checks for news, AI software alerts (GitHub advisories) and updat
 2. **The browser itself**: GitHub allows 60 checks an hour per network and each check uses four, so a class on one network can run out.
 3. **Saved copy** (`fresh-data.js` and `news-data.js` in `app/js/`): refreshed daily by `.github/workflows/update.yml`. A warning shows when the information is over 3 days old.
 
-**Set up once:** (1) push to GitHub; (2) in GitHub, Settings → Actions → General → Workflow permissions, choose *Read and write*; (3) in Vercel, import the repo; (4) in GitHub, Actions → *Daily update* → *Run workflow* and check it turns green. A red run means a source, a test or the save failed. If `main` is protected, let the workflow push or the save will fail. Optional: set `GITHUB_TOKEN` in Vercel for a higher limit.
+**Set up once:** (1) push to GitHub; (2) in GitHub, Settings → Actions → General → Workflow permissions, choose *Read and write*; (3) optional, in Vercel, import the repo (GitHub Pages works without it, but has no shared check); (4) in GitHub, Actions → *Daily update* → *Run workflow* and check it turns green. A red run means a source, a test or the save failed. If `main` is protected, let the workflow push or the save will fail. Optional: set `GITHUB_TOKEN` in Vercel for a higher limit.
+
+### Downloads (`#fresh-get`)
+
+Every file can be read on the page before downloading. `app/pack/history.json` keeps 35 daily copies, and the page and files list what changed since a week ago (or since the oldest copy until there is a week of history), including changes to the AI's instructions.
+
+A guide, Claude skill (zip), agent and Claude Code plugin. `npm run pack` builds them from the saved alerts; the daily update runs it. Downloaded files are copies. The plugin can update itself: `/plugin marketplace add subramanyanavada123/securelearn`, then `/plugin install ai-security-updates@agentic-ai-labs`, then turn on auto-update in `/plugin` → Marketplaces. Because an AI reads these files, only checked names, versions, ids and dates go in, never outside text.
 
 The Claude artifact does not update from GitHub; republish it to refresh its saved copy.
 

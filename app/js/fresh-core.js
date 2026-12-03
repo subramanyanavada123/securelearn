@@ -12,13 +12,17 @@ const FRESH_PKGS = ['mcp', '@modelcontextprotocol/sdk', 'fastmcp', 'langchain', 
 const FRESH_API = 'https://api.github.com/';
 const freshAdvUrl = () => FRESH_API + 'advisories?sort=published&per_page=30&affects=' + FRESH_PKGS.map(encodeURIComponent).join(',');
 const freshRepoUrl = repo => FRESH_API + 'repos/' + repo + '/releases?per_page=1';
+/* Strict checks: only version numbers and comparisons get through, never words. */
+const freshVer = v => /^v?\d[\w.+-]{0,30}$/.test(v || '') ? v : '';
+const freshRange = r => r && r.length < 80 && r.split(',').every(x => /^(<=|>=|<|>|=) ?v?\d[\w.+-]{0,30}$/.test(x.trim())) ? r : '';
 const freshSafe = u => /^https:\/\/github\.com\//.test(u || '') ? u : '';
 
 function freshAdvisories(list) {
   return (Array.isArray(list) ? list : []).filter(a => !a.withdrawn_at && !/^duplicate advisory/i.test(a.summary || '') && freshSafe(a.html_url)).map(a => {
     const hit = (a.vulnerabilities || []).filter(v => v.package && FRESH_PKGS.includes(v.package.name));
     return { kind: 'fix', title: String(a.summary || '').slice(0, 180), url: a.html_url, date: Date.parse(a.published_at) || 0, sev: a.severity || 'unknown',
-      pkgs: [...new Set(hit.map(v => v.package.name))], fixed: [...new Set(hit.map(v => v.first_patched_version).filter(Boolean).map(String))].slice(0, 3) };
+      pkgs: [...new Set(hit.map(v => v.package.name))], vul: hit.map(v => ({ p: v.package.name, r: String(v.vulnerable_version_range || ''), f: String(v.first_patched_version || '') })),
+      fixed: [...new Set(hit.map(v => v.first_patched_version).filter(Boolean).map(String))].slice(0, 3) };
   }).filter(a => a.pkgs.length);
 }
 function freshRelease(list, repo) {
@@ -33,4 +37,4 @@ async function freshPull(getJson) {
   const items = freshAdvisories(adv).concat(rels.map((x, i) => freshRelease(x, FRESH_REPOS[i][0])).filter(Boolean));
   return { at: Date.now(), items, failed, total: 1 + FRESH_REPOS.length };
 }
-if (typeof module !== 'undefined') module.exports = { FRESH_REPOS, FRESH_PKGS, freshAdvisories, freshRelease, freshPull };
+if (typeof module !== 'undefined') module.exports = { freshVer, freshRange, FRESH_REPOS, FRESH_PKGS, freshAdvisories, freshRelease, freshPull };

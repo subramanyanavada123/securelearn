@@ -2305,3 +2305,9 @@ html[data-theme="light"] .devtxt .kicker { color: #0A66C2; }
 .frtask.ok { border-color: var(--good); } .frtask.ok i { background: var(--good-soft); border-color: var(--good); } .frtask.bad { border-color: var(--bad); }
 @media (max-width: 680px) { .frsplit { grid-template-columns: 1fr; } .frchecks { grid-template-columns: 1fr 1fr; } .frring { grid-template-columns: 1fr; } .frnode { grid-template-columns: auto 1fr; justify-items: start; align-items: center; padding: 10px 14px; } }
 @media print { .frtabs { display: none; } }
+.frdl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .frdl .btnrow { margin-top: auto; padding-top: 8px; }
+.frcode { display: block; width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--console); color: var(--console-ink); font: 13px/1.6 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.frgetlink { margin-bottom: 14px; color: var(--ink); border-color: var(--line); } .frgetlink span { color: var(--muted); } .frgetlink i { color: var(--accent); }
+@media (max-width: 680px) { .frdl { grid-template-columns: 1fr; } }
+.frpre { max-height: 340px; overflow: auto; margin: 6px 0 14px; padding: 12px; border-radius: 10px; background: var(--console); color: var(--console-ink); font: 12px/1.55 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.frdl .frcard { min-width: 0; } .frchg { padding: 8px 12px; border-left: 4px solid var(--blue); } .frchg.add, .frchg.rule { border-color: var(--bad); } .frchg.gone { border-color: var(--muted); } .frchg summary { cursor: pointer; } .frchg li { overflow-wrap: anywhere; }

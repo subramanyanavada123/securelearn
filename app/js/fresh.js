@@ -184,13 +184,52 @@ function frHabit() {
     h('p', { class: 'small' }, 'Dates stay on this device. This page cannot send reminders, so put the jobs in your calendar too. After any new model, tool, document source or serious alert, rerun the six checks right away.')];
 }
 
+/* ---------- downloads ---------- */
+const FR_REPO = 'subramanyanavada123/securelearn';
+const FR_CMDS = ['/plugin marketplace add ' + FR_REPO, '/plugin install ai-security-updates@agentic-ai-labs'];
+function frSave(name, text) {
+  return h('button', { type: 'button', class: 'btn primary', onclick: () => { const u = URL.createObjectURL(new Blob([text], { type: 'text/markdown' })), a = h('a', { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); } }, 'Download');
+}
+function frInside(...files) {
+  return details('See inside', false, files.map(([n, t]) => [h('span', { class: 'label' }, n), h('pre', { class: 'frpre', tabindex: '0' }, t)]));
+}
+function frChanges() {
+  const d = PACK.diff, day = x => new Date(x + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  const hist = h('a', { href: 'https://github.com/' + FR_REPO + '/commits/main/app/pack', target: '_blank', rel: 'noopener noreferrer' }, 'See every saved change on GitHub');
+  if (!d) return h('div', { class: 'frcard' }, h('b', null, 'What changed'), h('p', null, 'This is the first copy. Changes will show after the next daily update, and a full week after 7 days.'), hist);
+  const row = x => h('li', null, h('a', { href: 'https://github.com/advisories/' + x[4], target: '_blank', rel: 'noopener noreferrer' }, x[1] + ' ' + x[2]), ' · ' + x[0] + ' risk · fixed in ' + x[3]);
+  const grp = (cls, t, list, f) => list.length ? h('details', { class: 'frchg ' + cls, open: list.length < 9 }, h('summary', null, h('b', null, String(list.length)), ' ' + t), h('ul', null, list.map(f))) : null;
+  const gs = [grp('add', 'new', d.added, row), grp('chg', 'changed', d.changed, ([a, b]) => h('li', null, b[1] + ' ' + b[2] + ': ' + a[0] + ' risk, fixed in ' + a[3] + ' → ' + b[0] + ' risk, fixed in ' + b[3])),
+    grp('gone', 'no longer listed (this does not mean fixed)', d.gone, row), grp('chg', 'list or tool updates', d.lists, x => h('li', null, x[0] + ': ' + x[1] + ' → ' + x[2])),
+    grp('rule', 'instruction lines added', d.rulesAdded, x => h('li', null, x)), grp('rule', 'instruction lines removed', d.rulesGone, x => h('li', null, x))].filter(Boolean);
+  return h('div', { class: 'frcard' }, h('b', null, 'What changed'), h('p', null, day(d.from) + ' → ' + day(d.to) + (Date.parse(d.to) - Date.parse(d.from) < 7 * 864e5 ? ' · less than a week of history so far' : '')), gs.length ? gs : h('p', null, 'Nothing changed.'),
+    d.rulesAdded.length || d.rulesGone.length ? h('p', { class: 'frold' }, '⚠ The AI’s instructions changed. Read them before you update.') : null, hist);
+}
+function frGetPage() {
+  const card = (t, who, how, upd, files, ...act) => h('article', { class: 'frcard' }, h('span', { class: 'frmeta' }, who), h('b', null, t), h('p', null, how), h('span', { class: 'frdo' }, upd), h('div', { class: 'btnrow' }, act), frInside(...files));
+  const SKF = [['SKILL.md', PACK.skill], ['latest.md', PACK.latest]], AGF = ['ai-security-checker.md', PACK.agent];
+  return [h('section', { class: 'hero frhero' }, h('a', { class: 'back', href: '#fresh' }, '← Stay current'), h('span', { class: 'eyebrow' }, 'Downloads'), h('h1', null, 'Let your AI check for you')),
+    h('section', { class: 'frbody' }, h('p', { class: 'frask' }, 'Each one carries ' + PACK.n + ' version checks, made ' + newsAgo(PACK.at) + '.'),
+      Date.now() - PACK.at > 7 * 864e5 ? h('p', { class: 'frold' }, '⚠ These files are over a week old.') : null,
+      frChanges(),
+      h('div', { class: 'frdl' },
+        card('Guide', 'Any AI chat · easiest', 'Attach it and ask: “Follow this guide and check our AI tools.”', 'Download again each week', [['AI-SECURITY.md', PACK.md]], frSave('AI-SECURITY.md', PACK.md)),
+        card('Skill', 'Claude', 'In Claude, open Customize, then Skills. Choose + and upload this zip.', 'Download and upload again each week', SKF, h('a', { class: 'btn primary', href: 'pack/ai-security-updates.zip', download: 'ai-security-updates.zip' }, 'Download')),
+        card('Agent', 'Claude Code', 'Put it in your project’s .claude/agents folder. Ask: “Use ai-security-checker.”', 'Download again each week', [AGF], frSave('ai-security-checker.md', PACK.agent)),
+        card('Plugin', 'Claude Code · updates itself', 'Type these two lines. Then open /plugin, choose Marketplaces, choose agentic-ai-labs and turn on auto-update.', 'Includes the skill and the agent', [['plugin.json', PACK.plugin], ...SKF, AGF], h('code', { class: 'frcode' }, FR_CMDS.join('\n')), copyButton(() => FR_CMDS.join('\n'), 'Copy'))),
+      frCard('They check. People fix.', 'They only report. They do not install fixes. A clean result does not prove you are safe.'),
+      h('p', { class: 'small' }, 'The lists hold only software names, versions, risk levels, dates and links. They leave out outside text, which could hide orders for your AI. With auto-update on, you trust whoever controls this project on GitHub.'))];
+}
+
 /* ---------- page ---------- */
 const FR_HEAD = { now: 'What changed, and what should we ask?', loop: 'Five steps for every new threat', fix: 'Update your AI without training it', kb: 'Old pages give wrong answers', soc: 'You can’t catch what you don’t record', test: 'Test before you trust a change', habit: 'Make it a habit' };
 function freshPage(route) {
+  if (route === 'fresh-get') return frGetPage();
   const id = FRESH_VIEWS.some(v => v[0] === route.slice(6)) ? route.slice(6) : 'now', i = FRESH_VIEWS.findIndex(v => v[0] === id), next = FRESH_VIEWS[i + 1];
   const body = { now: frNow, loop: frLoop, fix: frFix, kb: frKb, soc: frSoc, test: frTest, habit: frHabit }[id]();
   return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Stay current · view ' + (i + 1) + ' of 7'), h('h1', null, FR_HEAD[id])),
     h('nav', { class: 'frtabs', 'aria-label': 'Seven views' }, FRESH_VIEWS.map(([k, t], n) => h('a', { href: '#fresh-' + k, 'aria-current': k === id ? 'page' : null }, h('i', null, String(n + 1)), t))),
     h('section', { class: 'frbody' }, body),
+    h('a', { class: 'libstrip frgetlink', href: '#fresh-get' }, h('b', null, 'Downloads'), h('span', null, 'A guide, skill, agent and plugin that check your AI tools.'), h('i', { 'aria-hidden': 'true' }, '→')),
     h('div', { class: 'btnrow end' }, next ? h('a', { class: 'btn primary', href: '#fresh-' + next[0] }, 'Next: ' + next[1] + ' →') : h('a', { class: 'btn primary', href: '#fresh-now' }, 'Back to what’s new'))];
 }
