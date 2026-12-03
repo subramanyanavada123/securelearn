@@ -2313,3 +2313,4 @@ html[data-theme="light"] .devtxt .kicker { color: #0A66C2; }
 .frdl .frcard { min-width: 0; } .frchg { padding: 8px 12px; border-left: 4px solid var(--blue); } .frchg.add, .frchg.rule { border-color: var(--bad); } .frchg.gone { border-color: var(--muted); } .frchg summary { cursor: pointer; } .frchg li { overflow-wrap: anywhere; }
 
 .frtool { display: grid; gap: 10px; } .frmebar { width: 100%; } .frmebar i { background: var(--good); } .frme b { font-size: 16px; } .frme { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.frgoals { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } .frsteps { margin: 0; padding-left: 26px; display: grid; gap: 6px; }

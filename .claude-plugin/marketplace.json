@@ -9,6 +9,11 @@
       "name": "ai-security-updates",
       "source": "./app/pack/ai-security-updates",
       "description": "Nine read-only skills that help people, builders, infrastructure teams and security teams stay safe in the AI era, with recent AI software alerts."
+    },
+    {
+      "name": "ai-make-it-happen",
+      "source": "./app/pack/ai-make-it-happen",
+      "description": "Shows what is new in AI, how to do it, and where it plugs into your system. Live alerts and step-by-step plans. Asks before changing anything. Needs Node 18 or newer."
     }
   ]
 }

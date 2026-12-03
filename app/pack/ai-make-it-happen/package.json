@@ -1,0 +1,9 @@
+{
+  "name": "ai-make-it-happen",
+  "version": "1.0.0",
+  "description": "Live AI alerts and how-to plans for any AI tool that supports MCP.",
+  "type": "module",
+  "bin": { "ai-make-it-happen": "server.mjs" },
+  "files": ["server.mjs", "recipes.json"],
+  "engines": { "node": ">=18" }
+}

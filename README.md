@@ -38,6 +38,10 @@ The first view checks for news, AI software alerts (GitHub advisories) and updat
 
 **Set up once:** (1) push to GitHub; (2) in GitHub, Settings → Actions → General → Workflow permissions, choose *Read and write*; (3) optional, in Vercel, import the repo (GitHub Pages works without it, but has no shared check); (4) in GitHub, Actions → *Daily update* → *Run workflow* and check it turns green. A red run means a source, a test or the save failed. If `main` is protected, let the workflow push or the save will fail. Optional: set `GITHUB_TOKEN` in Vercel for a higher limit.
 
+### Make it happen (`#fresh-do`)
+
+Pick one of eight plans, see what is new, what you gain, where it fits, the test and the undo, then hand it to an AI tool. `app/pack/ai-make-it-happen/` is a second, optional plugin: a skill and a small MCP server (`server.mjs`, no dependencies, MCP 2026-07-28 and older). Other tools run it from `app/pack/ai-make-it-happen-<version>.tgz`. The server reads `app/pack/feed.json` and checks every field again. After changing `server.mjs` or `recipes.json`, raise the version in `package.json`, `plugin.json` and `server.mjs`, then run `npm pack` there into `app/pack/` and keep the old `.tgz`.
+
 ### Downloads (`#fresh-get`)
 
 Every file can be read on the page before downloading. `app/pack/history.json` keeps 35 daily copies, and the page and files list what changed since a week ago (or since the oldest copy until there is a week of history), including changes to the AI's instructions.

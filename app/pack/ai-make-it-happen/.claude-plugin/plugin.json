@@ -1,0 +1,7 @@
+{
+  "name": "ai-make-it-happen",
+  "version": "1.0.0",
+  "description": "Shows what is new in AI, how to do it, and where it plugs into your system. Live alerts and step-by-step plans. Asks before changing anything. Needs Node 18 or newer.",
+  "author": { "name": "Subramanya Navada" },
+  "mcpServers": { "ai-updates": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/server.mjs"] } }
+}

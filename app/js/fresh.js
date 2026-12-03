@@ -259,16 +259,48 @@ function frMePage() {
       h('p', { class: 'small' }, 'Your ticks stay on this device. This is a guide, not a full security review.'))];
 }
 
+/* ---------- make it happen: pick a goal, see where it plugs in, hand it to your AI tool ---------- */
+const FR_PKG = 'https://subramanyanavada123.github.io/securelearn/app/pack/ai-make-it-happen-' + PACK.how.version + '.tgz';
+const frMcp = extra => JSON.stringify({ mcpServers: { 'ai-updates': Object.assign({}, extra, { command: 'npx', args: ['-y', FR_PKG] }) } }, null, 2);
+const FR_PLUG = { cc: ['Type these two lines.', FR_CMDS[0] + '\n/plugin install ai-make-it-happen@agentic-ai-labs'],
+  claude: ['In the desktop app, add this to claude_desktop_config.json. Then restart the app.', frMcp()],
+  codex: ['Add this to ~/.codex/config.toml.', '[mcp_servers.ai-updates]\ncommand = "npx"\nargs = ["-y", "' + FR_PKG + '"]'],
+  cursor: ['Add this to .cursor/mcp.json in your project.', frMcp()], copilot: ['Add this to ~/.copilot/mcp-config.json.', frMcp({ type: 'stdio', tools: ['*'] })],
+  gemini: ['Add this to .gemini/settings.json in your project.', frMcp()], chat: ['No connector needed. Copy the plan in step 3 and paste it into your chat.', ''] };
+const FR_STAGES = [['New', 'What is new'], ['Gain', 'What you get'], ['Plug in', 'Where it fits'], ['Test', 'Did it work?'], ['Undo', 'Go back']];
+function frPlanText(r) {
+  return ['Help me do this: ' + r.title + '.', '', 'Plan:'].concat(r.steps.map((x, i) => (i + 1) + '. ' + x), ['Test: ' + r.test, 'Undo: ' + r.undo, 'Who: ' + r.who, '', 'First ask what system I use. Check its official guide. Show me the exact change, the risk, the test and the undo. Change nothing until I say yes. Never ask for passwords or keys.']).join('\n');
+}
+function frDoPage() {
+  const f = frState(), all = PACK.how.recipes, r = all.find(x => x.id === f.goal) || all[0], st = FreshV.stage || 0, t = frTool(), [how, code] = FR_PLUG[t[0]];
+  const say = [r.now, r.gain, r.where + ' · ' + r.who + ' · about ' + r.time, r.test, r.undo][st];
+  return [h('section', { class: 'hero frhero' }, h('a', { class: 'back', href: '#fresh' }, '← Stay current'), h('span', { class: 'eyebrow' }, 'Make it happen'), h('h1', null, 'See what is new. Plug it in.')),
+    h('section', { class: 'frbody' }, h('span', { class: 'label' }, '1 · What do you want to do?'),
+      h('div', { class: 'frgrid frgoals' }, all.map(x => h('button', { type: 'button', class: 'frthreat' + (x === r ? ' ok' : ''), 'aria-pressed': String(x === r), onclick: () => { f.goal = x.id; FreshV.stage = 0; commit(); } }, h('b', null, x.title), h('span', null, x.time + ' · ' + x.who)))),
+      h('span', { class: 'label' }, '2 · Tap each part to understand it'),
+      h('div', { class: 'frring' }, FR_STAGES.map(([a], k) => h('button', { type: 'button', class: 'frnode' + (k === st ? ' on' : ''), 'aria-pressed': String(k === st), onclick: () => { FreshV.stage = k; rerender(); } }, h('i', null, String(k + 1)), h('b', null, a)))),
+      frCard(FR_STAGES[st][1], say),
+      h('ol', { class: 'frsteps' }, r.steps.map(x => h('li', null, x))),
+      h('span', { class: 'label' }, '3 · Let your AI tool help you do it'),
+      frPick(FR_TOOLS.map(x => [x[0], x[1]]), t[0], k => { f.tool = k; persist(); }),
+      h('div', { class: 'frcard frplug' }, h('b', null, 'Connect ' + t[1]), h('p', null, how + (/^Add|add this/.test(how) ? ' If the file already has other tools, keep them.' : '')), code ? h('code', { class: 'frcode' }, code) : null, code ? h('div', { class: 'btnrow' }, copyButton(() => code, 'Copy setup')) : null),
+      h('div', { class: 'frcard frhand' }, h('b', null, 'Then give it this plan'), h('p', null, 'It is told to show you the change and wait for your yes.'), h('div', { class: 'btnrow' }, copyButton(() => frPlanText(r), 'Copy plan')), details('See the plan', false, h('pre', { class: 'frpre', tabindex: '0' }, frPlanText(r)))),
+      frInside(['server.mjs (the connector)', PACK.how.server], ['make-it-happen (the skill)', PACK.how.skill]),
+      h('p', { class: 'small' }, 'The connector needs Node 18 or newer. It only downloads a public alert list and changes nothing. Your AI tool makes the changes, so read each one before you say yes. At work, ask IT first.'))];
+}
+
 /* ---------- page ---------- */
 const FR_HEAD = { now: 'What changed, and what should we ask?', loop: 'Five steps for every new threat', fix: 'Update your AI without training it', kb: 'Old pages give wrong answers', soc: 'You can’t catch what you don’t record', test: 'Test before you trust a change', habit: 'Make it a habit' };
 function freshPage(route) {
   if (route === 'fresh-get') return frGetPage();
   if (route === 'fresh-me') return frMePage();
+  if (route === 'fresh-do') return frDoPage();
   const id = FRESH_VIEWS.some(v => v[0] === route.slice(6)) ? route.slice(6) : 'now', i = FRESH_VIEWS.findIndex(v => v[0] === id), next = FRESH_VIEWS[i + 1];
   const body = { now: frNow, loop: frLoop, fix: frFix, kb: frKb, soc: frSoc, test: frTest, habit: frHabit }[id]();
   return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Stay current · view ' + (i + 1) + ' of 7'), h('h1', null, FR_HEAD[id])),
     h('nav', { class: 'frtabs', 'aria-label': 'Seven views' }, FRESH_VIEWS.map(([k, t], n) => h('a', { href: '#fresh-' + k, 'aria-current': k === id ? 'page' : null }, h('i', null, String(n + 1)), t))),
     h('section', { class: 'frbody' }, body),
+    h('a', { class: 'libstrip frgetlink', href: '#fresh-do' }, h('b', null, 'Make it happen'), h('span', null, 'Pick something new, see where it fits, and let your AI tool help you add it.'), h('i', { 'aria-hidden': 'true' }, '→')),
     h('a', { class: 'libstrip frgetlink', href: '#fresh-get' }, h('b', null, 'Security skills'), h('span', null, 'Nine skills for your AI tool: people, infrastructure, code, SOC and more.'), h('i', { 'aria-hidden': 'true' }, '→')),
     h('div', { class: 'btnrow end' }, next ? h('a', { class: 'btn primary', href: '#fresh-' + next[0] }, 'Next: ' + next[1] + ' →') : h('a', { class: 'btn primary', href: '#fresh-now' }, 'Back to what’s new'))];
 }

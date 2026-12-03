@@ -200,6 +200,7 @@ function renderLibrary() {
       tile('#story', 'Story', 'Agents at Meridian', 'The full episode list for the NEXUS story, with replays and the repair board.', '#F2B544'),
       tile('#kit', 'Toolkit', 'CIO kit', 'Questions, policies and templates to take back to your organisation.', '#8DB6F2'),
       tile('#feeds', 'Reading', 'Reading and news', 'Curated feeds on AI security, governance and MLOps, with this week’s hot topics.', '#FF9C7A'),
+      tile('#fresh-do', 'Do', 'Make it happen', 'Pick something new in AI, see where it fits and plug it into your system.', '#F2B544'),
       tile('#fresh-me', 'Help', 'Protect me', 'Secure yourself, your team, your infrastructure and your app in the AI era.', '#5CE1E6'),
       tile('#fresh', 'Live', 'Stay current', 'Seven views: what is new, what to ask, and how to update your AI without training it.', '#5FD08F'),
       S.workshop ? tile('#labs', 'Workshop', 'Workbench', 'The ten facilitated labs with tables, room codes and expert answers.', '#B9C4DA') : null,
