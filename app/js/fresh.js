@@ -205,31 +205,70 @@ function frChanges() {
   return h('div', { class: 'frcard' }, h('b', null, 'What changed'), h('p', null, day(d.from) + ' → ' + day(d.to) + (Date.parse(d.to) - Date.parse(d.from) < 7 * 864e5 ? ' · less than a week of history so far' : '')), gs.length ? gs : h('p', null, 'Nothing changed.'),
     d.rulesAdded.length || d.rulesGone.length ? h('p', { class: 'frold' }, '⚠ The AI’s instructions changed. Read them before you update.') : null, hist);
 }
+// Where each AI tool loads skills from. Checked against each tool's own documentation in December 2026.
+const FR_TOOLS = [['cc', 'Claude Code', 'Type these two lines. To get updates, open /plugin, choose Marketplaces, choose agentic-ai-labs and turn on auto-update.', FR_CMDS.join('\n')],
+  ['claude', 'Claude app', 'Download one skill. In Claude, open Customize, then Skills. Choose + and upload the zip.', ''],
+  ['codex', 'Codex', 'Download all skills. Unzip them into this folder in your project.', '.agents/skills/'],
+  ['cursor', 'Cursor', 'Download all skills. Unzip them into this folder in your project.', '.agents/skills/'],
+  ['copilot', 'GitHub Copilot', 'Download all skills. Unzip them into this folder in your project.', '.agents/skills/'],
+  ['gemini', 'Gemini CLI', 'Download all skills. Unzip them into this folder in your project.', '.agents/skills/'],
+  ['chat', 'Any other AI chat', 'Choose a skill below, copy its text and paste it into your chat. Then ask its question. For software alerts, attach the guide.', '']];
+function frTool() { const t = frState().tool; return FR_TOOLS.find(x => x[0] === t) || FR_TOOLS[0]; }
+function frToolPick() {
+  const t = frTool();
+  return h('div', { class: 'frtool' }, h('span', { class: 'label' }, 'Which AI tool do you use?'), frPick(FR_TOOLS.map(x => [x[0], x[1]]), t[0], k => { frState().tool = k; persist(); }),
+    h('div', { class: 'frcard' }, h('b', null, 'Use it in ' + t[1]), h('p', null, t[2]), t[3] ? h('code', { class: 'frcode' }, t[3]) : null,
+      h('div', { class: 'btnrow' }, t[3] ? copyButton(() => t[3], 'Copy') : null, t[0] === 'cc' ? null : t[0] === 'chat' ? frSave('AI-SECURITY.md', PACK.md) : t[0] === 'claude' ? null : h('a', { class: 'btn primary', href: 'pack/all-skills.zip', download: 'all-skills.zip' }, 'Download all skills'))));
+}
+const FR_GROUPS = { me: 'For me', team: 'For my team', infra: 'For infrastructure', dev: 'For builders', soc: 'For security teams' };
+function frSkillCard(x) {
+  const chat = frTool()[0] === 'chat';
+  return h('article', { class: 'frcard frskill' }, h('span', { class: 'frmeta' }, FR_GROUPS[x.group]), h('b', null, x.title), h('p', null, '“' + x.ask + '”'),
+    h('div', { class: 'btnrow' }, copyButton(() => (chat ? x.text + '\n\n' : '') + x.ask, chat ? 'Copy skill and question' : 'Copy question'), chat ? null : h('a', { class: 'btn', href: 'pack/' + x.id + '.zip', download: x.id + '.zip' }, 'Download')), frInside(['SKILL.md', x.text]));
+}
+function frSkills() { return [{ id: 'ai-security-updates', title: 'Software alerts', group: 'team', ask: 'Check if our AI tools are up to date.', text: PACK.skill + '\n\n' + PACK.latest }, ...PACK.skills]; }
 function frGetPage() {
-  const card = (t, who, how, upd, files, ...act) => h('article', { class: 'frcard' }, h('span', { class: 'frmeta' }, who), h('b', null, t), h('p', null, how), h('span', { class: 'frdo' }, upd), h('div', { class: 'btnrow' }, act), frInside(...files));
-  const SKF = [['SKILL.md', PACK.skill], ['latest.md', PACK.latest]], AGF = ['ai-security-checker.md', PACK.agent];
-  return [h('section', { class: 'hero frhero' }, h('a', { class: 'back', href: '#fresh' }, '← Stay current'), h('span', { class: 'eyebrow' }, 'Downloads'), h('h1', null, 'Let your AI check for you')),
-    h('section', { class: 'frbody' }, h('p', { class: 'frask' }, 'Each one carries ' + PACK.n + ' version checks, made ' + newsAgo(PACK.at) + '.'),
-      Date.now() - PACK.at > 7 * 864e5 ? h('p', { class: 'frold' }, '⚠ These files are over a week old.') : null,
+  return [h('section', { class: 'hero frhero' }, h('a', { class: 'back', href: '#fresh' }, '← Stay current'), h('span', { class: 'eyebrow' }, 'Security skills'), h('h1', null, 'Let your AI help you stay secure')),
+    h('section', { class: 'frbody' }, frToolPick(),
+      Date.now() - PACK.at > 7 * 864e5 ? h('p', { class: 'frold' }, '⚠ The software alerts are over a week old.') : null,
+      h('div', { class: 'frdl' }, frSkills().map(frSkillCard)),
+      frCard('They check. People fix.', 'The skills are told only to report. AI can still make mistakes, and a clean result does not prove you are safe.'),
+      details('Other files', false, h('div', { class: 'frdl' },
+        h('article', { class: 'frcard' }, h('b', null, 'Guide for any AI chat'), h('p', null, 'Attach it and ask: “Follow this guide and check our AI tools.”'), frSave('AI-SECURITY.md', PACK.md), frInside(['AI-SECURITY.md', PACK.md])),
+        h('article', { class: 'frcard' }, h('b', null, 'Agent for Claude Code'), h('p', null, 'Put it in your project’s .claude/agents folder. The plugin already includes it.'), frSave('ai-security-checker.md', PACK.agent), frInside(['ai-security-checker.md', PACK.agent])))),
       frChanges(),
-      h('div', { class: 'frdl' },
-        card('Guide', 'Any AI chat · easiest', 'Attach it and ask: “Follow this guide and check our AI tools.”', 'Download again each week', [['AI-SECURITY.md', PACK.md]], frSave('AI-SECURITY.md', PACK.md)),
-        card('Skill', 'Claude', 'In Claude, open Customize, then Skills. Choose + and upload this zip.', 'Download and upload again each week', SKF, h('a', { class: 'btn primary', href: 'pack/ai-security-updates.zip', download: 'ai-security-updates.zip' }, 'Download')),
-        card('Agent', 'Claude Code', 'Put it in your project’s .claude/agents folder. Ask: “Use ai-security-checker.”', 'Download again each week', [AGF], frSave('ai-security-checker.md', PACK.agent)),
-        card('Plugin', 'Claude Code · updates itself', 'Type these two lines. Then open /plugin, choose Marketplaces, choose agentic-ai-labs and turn on auto-update.', 'Includes the skill and the agent', [['plugin.json', PACK.plugin], ...SKF, AGF], h('code', { class: 'frcode' }, FR_CMDS.join('\n')), copyButton(() => FR_CMDS.join('\n'), 'Copy'))),
-      frCard('They check. People fix.', 'They only report. They do not install fixes. A clean result does not prove you are safe.'),
-      h('p', { class: 'small' }, 'The lists hold only software names, versions, risk levels, dates and links. They leave out outside text, which could hide orders for your AI. With auto-update on, you trust whoever controls this project on GitHub.'))];
+      h('p', { class: 'small' }, 'Downloaded alerts do not update themselves. The plugin does if auto-update is on, and then you trust whoever controls this project on GitHub. Alert lists hold only names, versions, risk levels, dates and links.'))];
+}
+
+/* ---------- protect me: tap a defence, see which attacks it answers ---------- */
+const FR_ME = { me: ['Me and my family', 'protect-me', [['A fake voice asks for money', 'Call back on a number you already had'], ['A stolen password opens your email', 'Use a passkey or two-step sign-in'], ['A private file is pasted into an AI', 'Keep secrets and ID numbers out'], ['A fake video of someone you know', 'Agree a family safe word'], ['An AI app can read all your mail', 'Remove access you do not use'], ['An AI answer is wrong', 'Check big decisions with a real expert']]],
+  team: ['My team', 'ai-agent-check', [['A hidden order in an email', 'Treat outside text as untrusted'], ['The AI sends a wrong payment', 'A person approves big actions'], ['An add-on does more than it says', 'Review it and fix its version'], ['Nobody knows which AI is used', 'Keep a list with owners'], ['An agent has too much access', 'Give it only what the job needs'], ['The AI goes wrong at night', 'Test a stop button']]],
+  infra: ['My infrastructure', 'ai-infra-check', [['A model server is open to the internet', 'Private network and sign-in'], ['An agent sends data anywhere', 'Allow only approved addresses'], ['A key is found in code', 'Use a secret store and short-lived keys'], ['AI-written code runs on your server', 'Use a throwaway sandbox'], ['A bad model file is loaded', 'Use safetensors and fixed versions'], ['A stolen key runs up a huge bill', 'Set spending caps and alarms']]],
+  dev: ['The app I build', 'ai-code-check', [['One user opens another user’s data', 'Check ownership on the server'], ['AI output runs as code', 'Treat model output as untrusted'], ['A made-up package is installed', 'Check the name and fix the version'], ['An admin key is in the browser', 'Keep keys on the server'], ['A bot calls your model all day', 'Set rate limits'], ['An AI change breaks security', 'Test attacks before release']]],
+  soc: ['My security team', 'ai-soc-check', [['An agent uses a tool nobody asked for', 'Record every tool call'], ['Private data goes somewhere new', 'Alarm on new places'], ['A poisoned page becomes the answer', 'Record what the AI read'], ['A model key is stolen', 'Alarm on sudden use'], ['An agent acts for the wrong person', 'Record who it acted for'], ['An attack starts and nobody is ready', 'Practise the first hour']]] };
+function frMePage() {
+  const f = frState(), r = FR_ME[f.who] ? f.who : 'me', [, skill, rows] = FR_ME[r], on = (f.me = f.me || {}), n = rows.filter((_, i) => on[r + i]).length;
+  return [h('section', { class: 'hero frhero' }, h('a', { class: 'back', href: '#' }, '← Home'), h('span', { class: 'eyebrow' }, 'Protect me'), h('h1', null, 'How can I secure myself in the AI era?')),
+    h('section', { class: 'frbody' }, h('span', { class: 'label' }, '1 · What do you want to protect?'), frPick(Object.entries(FR_ME).map(([k, v]) => [k, v[0]]), r, k => { f.who = k; persist(); }),
+      h('span', { class: 'label', 'aria-live': 'polite' }, '2 · Tap what you already do. ' + n + ' of 6 in place'),
+      h('div', { class: 'frbar frmebar' }, h('i', { style: 'width:' + n / 6 * 100 + '%' })),
+      h('div', { class: 'frgrid frme' }, rows.map(([bad, good], i) => h('button', { type: 'button', class: 'frthreat ' + (on[r + i] ? 'ok' : 'bad'), 'aria-pressed': String(!!on[r + i]), onclick: () => { on[r + i] = !on[r + i]; commit(); } }, h('span', null, bad), h('b', null, (on[r + i] ? '✓ ' : '') + good)))),
+      n < 6 ? frCard('Do this next', rows.find((_, i) => !on[r + i])[1] + '.') : frCard('All six are in place', 'That lowers your risk. It cannot remove it. Check again every three months.'),
+      h('span', { class: 'label' }, '3 · Get help from your AI'), frToolPick(), h('div', { class: 'frdl' }, PACK.skills.filter(x => x.id === skill || x.id === 'ai-incident-help').map(frSkillCard)),
+      h('a', { class: 'libstrip frgetlink', href: '#fresh-get' }, h('b', null, 'All nine skills'), h('span', null, 'For people, builders, infrastructure and security teams.'), h('i', { 'aria-hidden': 'true' }, '→')),
+      h('p', { class: 'small' }, 'Your ticks stay on this device. This is a guide, not a full security review.'))];
 }
 
 /* ---------- page ---------- */
 const FR_HEAD = { now: 'What changed, and what should we ask?', loop: 'Five steps for every new threat', fix: 'Update your AI without training it', kb: 'Old pages give wrong answers', soc: 'You can’t catch what you don’t record', test: 'Test before you trust a change', habit: 'Make it a habit' };
 function freshPage(route) {
   if (route === 'fresh-get') return frGetPage();
+  if (route === 'fresh-me') return frMePage();
   const id = FRESH_VIEWS.some(v => v[0] === route.slice(6)) ? route.slice(6) : 'now', i = FRESH_VIEWS.findIndex(v => v[0] === id), next = FRESH_VIEWS[i + 1];
   const body = { now: frNow, loop: frLoop, fix: frFix, kb: frKb, soc: frSoc, test: frTest, habit: frHabit }[id]();
   return [h('section', { class: 'hero frhero' }, h('span', { class: 'eyebrow' }, 'Stay current · view ' + (i + 1) + ' of 7'), h('h1', null, FR_HEAD[id])),
     h('nav', { class: 'frtabs', 'aria-label': 'Seven views' }, FRESH_VIEWS.map(([k, t], n) => h('a', { href: '#fresh-' + k, 'aria-current': k === id ? 'page' : null }, h('i', null, String(n + 1)), t))),
     h('section', { class: 'frbody' }, body),
-    h('a', { class: 'libstrip frgetlink', href: '#fresh-get' }, h('b', null, 'Downloads'), h('span', null, 'A guide, skill, agent and plugin that check your AI tools.'), h('i', { 'aria-hidden': 'true' }, '→')),
+    h('a', { class: 'libstrip frgetlink', href: '#fresh-get' }, h('b', null, 'Security skills'), h('span', null, 'Nine skills for your AI tool: people, infrastructure, code, SOC and more.'), h('i', { 'aria-hidden': 'true' }, '→')),
     h('div', { class: 'btnrow end' }, next ? h('a', { class: 'btn primary', href: '#fresh-' + next[0] }, 'Next: ' + next[1] + ' →') : h('a', { class: 'btn primary', href: '#fresh-now' }, 'Back to what’s new'))];
 }

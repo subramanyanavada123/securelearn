@@ -239,7 +239,7 @@ App.render = function () {
 };
 function paintChrome() {
   const nav = document.getElementById('topnav'), here = '#' + location.hash.slice(1);
-  if (nav) nav.replaceChildren(...navLinks().map(([href, t]) => h('a', { href, 'aria-current': (href === here || (href !== '#' && here.startsWith(href + '-'))) ? 'page' : null }, t)));
+  if (nav) nav.replaceChildren(...navLinks().map(([href, t]) => h('a', { href, 'aria-current': (href === here || (href !== '#' && here.startsWith(href + '-') && !(href === '#fresh' && here === '#fresh-me'))) ? 'page' : null }, t)));
   document.getElementById('tablechip').hidden = !wsOn();
   document.getElementById('tablename').textContent = S.table || 'Set your table';
   document.getElementById('tablechip').classList.toggle('live', !!App.db);

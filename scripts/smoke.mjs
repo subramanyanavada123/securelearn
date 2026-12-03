@@ -938,8 +938,11 @@ console.log('coverage: ' + nScen + ' scenarios · ' + App.labs.reduce((n, l) => 
   if (bad.length) fail('fresh: unsafe or duplicate alerts kept');
   const part = await T.freshPull(async u => { if (/advisories/.test(u)) throw new Error('403'); return []; });
   if (part.failed.join() !== 'Security alerts') fail('fresh: a failed source should be named');
-  go('fresh-get'); if (doc.querySelectorAll('#app .frdl .frcard').length !== 4) fail('fresh: downloads page should offer four files');
-  if (doc.querySelectorAll('#app .frdl .frpre').length !== 8) fail('fresh: every download should show its files');
+  go('fresh-get'); if (doc.querySelectorAll('#app .frskill').length !== 9) fail('fresh: nine skills expected');
+  if (doc.querySelectorAll('#app .frdl .frpre').length !== 11) fail('fresh: every download should show its files');
+  for (let i = 0; i < 7; i++) { clk(doc.querySelectorAll('#app .frtool .frpick button')[i]); if (doc.querySelector('#app .frtool .frcard b').textContent !== 'Use it in ' + doc.querySelectorAll('#app .frtool .frpick button')[i].textContent) fail('fresh: tool switch ' + i); }
+  go('fresh-me'); for (let g = 0; g < 5; g++) { clk(doc.querySelectorAll('#app .frbody > .frpick button')[g]); for (let i = 0; i < 6; i++) clk(doc.querySelectorAll('#app .frthreat')[i]);
+    if (doc.querySelectorAll('#app .frthreat.ok').length !== 6 || doc.querySelectorAll('#app .frskill').length !== 2) fail('fresh: protect me group ' + g); }
   { const { packBase, packDiff } = await import('./pack-diff.mjs'), mk = (day, al, l, r) => ({ day, alerts: al, lists: l, rules: r });
     const a = mk('2026-01-01', { x: ['low', 'mcp', '< 1', '1', 'G1'], y: ['high', 'ray', '< 2', '2', 'G2'] }, { A: 'v1' }, ['r1']), b = mk('2026-01-08', { x: ['high', 'mcp', '< 1', '1', 'G1'], z: ['low', 'vllm', '< 3', '3', 'G3'] }, { A: 'v2' }, ['r2']);
     const d = packDiff(a, b); if ([d.added, d.changed, d.gone, d.lists, d.rulesAdded, d.rulesGone].some(x => x.length !== 1)) fail('fresh: change list wrong');

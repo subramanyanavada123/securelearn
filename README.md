@@ -42,7 +42,7 @@ The first view checks for news, AI software alerts (GitHub advisories) and updat
 
 Every file can be read on the page before downloading. `app/pack/history.json` keeps 35 daily copies, and the page and files list what changed since a week ago (or since the oldest copy until there is a week of history), including changes to the AI's instructions.
 
-A guide, Claude skill (zip), agent and Claude Code plugin. `npm run pack` builds them from the saved alerts; the daily update runs it. Downloaded files are copies. The plugin can update itself: `/plugin marketplace add subramanyanavada123/securelearn`, then `/plugin install ai-security-updates@agentic-ai-labs`, then turn on auto-update in `/plugin` → Marketplaces. Because an AI reads these files, only checked names, versions, ids and dates go in, never outside text.
+Nine read-only skills, plus a guide, an agent and a Claude Code plugin. A tool switch shows how to use them in Claude Code, the Claude app, Codex, Cursor, GitHub Copilot, Gemini CLI or any chat. Eight skills are written by hand in `scripts/skills/`; the ninth holds the alerts. `#fresh-me` (*Protect me*) is a checklist that points people to the right skill. `npm run pack` builds them from the saved alerts; the daily update runs it. Downloaded files are copies. The plugin can update itself: `/plugin marketplace add subramanyanavada123/securelearn`, then `/plugin install ai-security-updates@agentic-ai-labs`, then turn on auto-update in `/plugin` → Marketplaces. Because an AI reads these files, only checked names, versions, ids and dates go in, never outside text.
 
 The Claude artifact does not update from GitHub; republish it to refresh its saved copy.
 

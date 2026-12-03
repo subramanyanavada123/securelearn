@@ -2311,3 +2311,5 @@ html[data-theme="light"] .devtxt .kicker { color: #0A66C2; }
 @media (max-width: 680px) { .frdl { grid-template-columns: 1fr; } }
 .frpre { max-height: 340px; overflow: auto; margin: 6px 0 14px; padding: 12px; border-radius: 10px; background: var(--console); color: var(--console-ink); font: 12px/1.55 var(--f-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .frdl .frcard { min-width: 0; } .frchg { padding: 8px 12px; border-left: 4px solid var(--blue); } .frchg.add, .frchg.rule { border-color: var(--bad); } .frchg.gone { border-color: var(--muted); } .frchg summary { cursor: pointer; } .frchg li { overflow-wrap: anywhere; }
+
+.frtool { display: grid; gap: 10px; } .frmebar { width: 100%; } .frmebar i { background: var(--good); } .frme b { font-size: 16px; } .frme { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

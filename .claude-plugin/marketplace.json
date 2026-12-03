@@ -3,11 +3,12 @@
   "owner": {
     "name": "Subramanya Navada"
   },
+  "description": "Free AI security tools from Agentic AI Labs, updated with recent alerts for common AI packages.",
   "plugins": [
     {
       "name": "ai-security-updates",
       "source": "./app/pack/ai-security-updates",
-      "description": "Checks AI systems against a list of recent AI software alerts and six safety checks. Use when someone asks if their AI tools are up to date, what AI security patches to apply, or how to keep an AI system safe."
+      "description": "Nine read-only skills that help people, builders, infrastructure teams and security teams stay safe in the AI era, with recent AI software alerts."
     }
   ]
 }

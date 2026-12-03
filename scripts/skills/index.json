@@ -1,0 +1,42 @@
+{
+  "protect-me": {
+    "title": "Protect me",
+    "group": "me",
+    "ask": "How can I protect myself from AI scams?"
+  },
+  "ai-agent-check": {
+    "title": "Agent check",
+    "group": "team",
+    "ask": "Review what this AI agent is allowed to do."
+  },
+  "ai-tool-check": {
+    "title": "Tool and plugin check",
+    "group": "team",
+    "ask": "Is this plugin or MCP server safe to add?"
+  },
+  "ai-infra-check": {
+    "title": "Infrastructure check",
+    "group": "infra",
+    "ask": "Check our AI infrastructure settings."
+  },
+  "ai-data-check": {
+    "title": "Data and RAG check",
+    "group": "infra",
+    "ask": "Check the data our AI reads."
+  },
+  "ai-code-check": {
+    "title": "AI-written code check",
+    "group": "dev",
+    "ask": "Check this AI-written app before we release it."
+  },
+  "ai-soc-check": {
+    "title": "SOC and alarm check",
+    "group": "soc",
+    "ask": "Which AI attacks would our SOC miss?"
+  },
+  "ai-incident-help": {
+    "title": "Incident help",
+    "group": "soc",
+    "ask": "Our AI may have been attacked. What do we do first?"
+  }
+}
