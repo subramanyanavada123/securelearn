@@ -45,7 +45,7 @@ If a check fails, try these before fine-tuning: limit what the AI can do, update
 
 # Latest AI software alerts
 
-Checked on: 2026-12-03
+Checked on: 2026-12-04
 
 This is a list of recent alerts for 16 common AI packages: mcp, @modelcontextprotocol/sdk, fastmcp, langchain, langchain-core, langgraph, llama-index, litellm, transformers, vllm, gradio, n8n, flowise, open-webui, mlflow, ray.
 It is not a full history. A package missing here is not proof that it is safe.
@@ -92,9 +92,13 @@ It is not a full history. A package missing here is not proof that it is safe.
 ## Newest lists and test tools
 
 - MITRE ATLAS: v2026.11 (2026-11-27)
-- garak: v0.17.1 (2026-10-16)
+- garak: v0.18.0 (2026-12-04)
 - Sigma rules: r2026-07-01 (2026-07-09)
 
 ## What changed
 
-This is the first copy (2026-12-03). Changes will appear from the next update.
+From 2026-12-03 to 2026-12-04.
+
+Lists and tools:
+
+- garak: v0.17.1 is now v0.18.0
