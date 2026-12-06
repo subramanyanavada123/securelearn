@@ -49,7 +49,7 @@ If a check fails, try these before fine-tuning: limit what the AI can do, update
 
 # Latest AI software alerts
 
-Checked on: 2026-12-05
+Checked on: 2026-12-06
 
 This is a list of recent alerts for 16 common AI packages: mcp, @modelcontextprotocol/sdk, fastmcp, langchain, langchain-core, langgraph, llama-index, litellm, transformers, vllm, gradio, n8n, flowise, open-webui, mlflow, ray.
 It is not a full history. A package missing here is not proof that it is safe.
@@ -101,7 +101,7 @@ It is not a full history. A package missing here is not proof that it is safe.
 
 ## What changed
 
-From 2026-12-03 to 2026-12-05.
+From 2026-12-03 to 2026-12-06.
 
 Lists and tools:
 
