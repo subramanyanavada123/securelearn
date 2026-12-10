@@ -1,7 +1,23 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "complete": true,
  "alerts": [
+  {
+   "risk": "medium",
+   "package": "open-webui",
+   "affected": ">= 0.1.124, < 0.12.0",
+   "fixed": "0.12.0",
+   "id": "GHSA-vmv4-587g-282m",
+   "published": "2026-12-10"
+  },
+  {
+   "risk": "high",
+   "package": "ray",
+   "affected": "< 2.57.0",
+   "fixed": "2.57.0",
+   "id": "GHSA-3pfc-79r8-p8r7",
+   "published": "2026-12-09"
+  },
   {
    "risk": "high",
    "package": "mcp",
