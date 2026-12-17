@@ -1,6 +1,6 @@
 # Latest AI software alerts
 
-Checked on: 2026-12-16
+Checked on: 2026-12-17
 
 This is a list of recent alerts for 16 common AI packages: mcp, @modelcontextprotocol/sdk, fastmcp, langchain, langchain-core, langgraph, llama-index, litellm, transformers, vllm, gradio, n8n, flowise, open-webui, mlflow, ray.
 It is not a full history. A package missing here is not proof that it is safe.
@@ -8,6 +8,7 @@ It is not a full history. A package missing here is not proof that it is safe.
 | Risk | Package | Affected versions | Fixed in | Alert | Published |
 |---|---|---|---|---|---|
 | critical | mlflow | >= 3.12.0rc0, < 3.17.0 | 3.17.0 | [GHSA-26p8-2jq9-3vq9](https://github.com/advisories/GHSA-26p8-2jq9-3vq9) | 2026-10-27 |
+| high | vllm | < 0.25.0 | 0.25.0 | [GHSA-v267-gpq6-pvhv](https://github.com/advisories/GHSA-v267-gpq6-pvhv) | 2026-12-16 |
 | high | ray | < 2.57.0 | 2.57.0 | [GHSA-3pfc-79r8-p8r7](https://github.com/advisories/GHSA-3pfc-79r8-p8r7) | 2026-12-09 |
 | high | mcp | >= 2.0.0a1, < 2.2.0 | 2.2.0 | [GHSA-qx49-fqc8-xw99](https://github.com/advisories/GHSA-qx49-fqc8-xw99) | 2026-11-19 |
 | high | mcp | >= 1.9.1, < 1.30.0 | 1.30.0 | [GHSA-qx49-fqc8-xw99](https://github.com/advisories/GHSA-qx49-fqc8-xw99) | 2026-11-19 |
@@ -23,6 +24,7 @@ It is not a full history. A package missing here is not proof that it is safe.
 | high | litellm | >= 1.103.0, < 1.103.1 | 1.103.1 | [GHSA-7hp6-4w63-5g45](https://github.com/advisories/GHSA-7hp6-4w63-5g45) | 2026-10-27 |
 | high | litellm | >= 1.104.0rc1, < 1.104.0rc2 | 1.104.0rc2 | [GHSA-7hp6-4w63-5g45](https://github.com/advisories/GHSA-7hp6-4w63-5g45) | 2026-10-27 |
 | high | vllm | >= 0.7.3, < 0.31.0 | 0.31.0 | [GHSA-gx7p-2j49-hfq4](https://github.com/advisories/GHSA-gx7p-2j49-hfq4) | 2026-10-23 |
+| medium | vllm | >= 0.22.0, < 0.25.0 | 0.25.0 | [GHSA-984c-w4rc-mv87](https://github.com/advisories/GHSA-984c-w4rc-mv87) | 2026-12-16 |
 | medium | open-webui | >= 0.1.124, < 0.12.0 | 0.12.0 | [GHSA-vmv4-587g-282m](https://github.com/advisories/GHSA-vmv4-587g-282m) | 2026-12-10 |
 | medium | vllm | < 0.32.0 | 0.32.0 | [GHSA-8397-8qf6-f2gm](https://github.com/advisories/GHSA-8397-8qf6-f2gm) | 2026-10-28 |
 | medium | vllm | >= 0.11.1, < 0.32.0 | 0.32.0 | [GHSA-gq5q-89c7-vhvx](https://github.com/advisories/GHSA-gq5q-89c7-vhvx) | 2026-10-28 |
@@ -43,7 +45,6 @@ It is not a full history. A package missing here is not proof that it is safe.
 | medium | fastmcp | >= 3.0.0, < 3.4.10 | 3.4.10 | [GHSA-7xgj-8392-5q4r](https://github.com/advisories/GHSA-7xgj-8392-5q4r) | 2026-10-23 |
 | medium | fastmcp | >= 4.0.0, < 4.1.2 | 4.1.2 | [GHSA-7xgj-8392-5q4r](https://github.com/advisories/GHSA-7xgj-8392-5q4r) | 2026-10-23 |
 | medium | fastmcp | >= 4.0.0a1, < 4.1.2 | 4.1.2 | [GHSA-vqqp-x5qm-5qp4](https://github.com/advisories/GHSA-vqqp-x5qm-5qp4) | 2026-10-23 |
-| medium | vllm | < 0.31.0 | 0.31.0 | [GHSA-p92p-rxj5-7p2x](https://github.com/advisories/GHSA-p92p-rxj5-7p2x) | 2026-10-23 |
 | low | vllm | < 0.32.0 | 0.32.0 | [GHSA-vvpg-rrww-wpmh](https://github.com/advisories/GHSA-vvpg-rrww-wpmh) | 2026-10-28 |
 
 ## Newest lists and test tools
@@ -54,9 +55,13 @@ It is not a full history. A package missing here is not proof that it is safe.
 
 ## What changed
 
-From 2026-12-09 to 2026-12-16.
+From 2026-12-10 to 2026-12-17.
 
 New:
 
-- open-webui >= 0.1.124, < 0.12.0 (medium risk, fixed in 0.12.0, GHSA-vmv4-587g-282m)
-- ray < 2.57.0 (high risk, fixed in 2.57.0, GHSA-3pfc-79r8-p8r7)
+- vllm < 0.25.0 (high risk, fixed in 0.25.0, GHSA-v267-gpq6-pvhv)
+- vllm >= 0.22.0, < 0.25.0 (medium risk, fixed in 0.25.0, GHSA-984c-w4rc-mv87)
+
+No longer listed (this does not mean fixed):
+
+- vllm < 0.31.0 (medium risk, fixed in 0.31.0, GHSA-p92p-rxj5-7p2x)
