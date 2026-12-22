@@ -49,7 +49,7 @@ If a check fails, try these before fine-tuning: limit what the AI can do, update
 
 # Latest AI software alerts
 
-Checked on: 2026-12-21
+Checked on: 2026-12-22
 
 This is a list of recent alerts for 16 common AI packages: mcp, @modelcontextprotocol/sdk, fastmcp, langchain, langchain-core, langgraph, llama-index, litellm, transformers, vllm, gradio, n8n, flowise, open-webui, mlflow, ray.
 It is not a full history. A package missing here is not proof that it is safe.
@@ -58,7 +58,10 @@ It is not a full history. A package missing here is not proof that it is safe.
 |---|---|---|---|---|---|
 | critical | mlflow | >= 3.12.0rc0, < 3.17.0 | 3.17.0 | [GHSA-26p8-2jq9-3vq9](https://github.com/advisories/GHSA-26p8-2jq9-3vq9) | 2026-10-27 |
 | high | vllm | < 0.25.0 | 0.25.0 | [GHSA-v267-gpq6-pvhv](https://github.com/advisories/GHSA-v267-gpq6-pvhv) | 2026-12-16 |
+| high | mlflow | >= 3.7.0, < 3.18.0 | 3.18.0 | [GHSA-28fh-3wp4-rx6v](https://github.com/advisories/GHSA-28fh-3wp4-rx6v) | 2026-12-11 |
 | high | ray | < 2.57.0 | 2.57.0 | [GHSA-3pfc-79r8-p8r7](https://github.com/advisories/GHSA-3pfc-79r8-p8r7) | 2026-12-09 |
+| high | transformers | < 5.25.0 | 5.25.0 | [GHSA-p9cj-vqc4-6qf6](https://github.com/advisories/GHSA-p9cj-vqc4-6qf6) | 2026-12-06 |
+| high | gradio | >= 6.27.0, < 6.32.0 | 6.32.0 | [GHSA-4cx6-qfwr-9vfq](https://github.com/advisories/GHSA-4cx6-qfwr-9vfq) | 2026-11-23 |
 | high | mcp | >= 2.0.0a1, < 2.2.0 | 2.2.0 | [GHSA-qx49-fqc8-xw99](https://github.com/advisories/GHSA-qx49-fqc8-xw99) | 2026-11-19 |
 | high | mcp | >= 1.9.1, < 1.30.0 | 1.30.0 | [GHSA-qx49-fqc8-xw99](https://github.com/advisories/GHSA-qx49-fqc8-xw99) | 2026-11-19 |
 | high | vllm | < 0.32.0 | 0.32.0 | [GHSA-h3rc-j82p-2c3h](https://github.com/advisories/GHSA-h3rc-j82p-2c3h) | 2026-10-28 |
@@ -72,7 +75,6 @@ It is not a full history. A package missing here is not proof that it is safe.
 | high | litellm | >= 1.102.0, < 1.102.2 | 1.102.2 | [GHSA-7hp6-4w63-5g45](https://github.com/advisories/GHSA-7hp6-4w63-5g45) | 2026-10-27 |
 | high | litellm | >= 1.103.0, < 1.103.1 | 1.103.1 | [GHSA-7hp6-4w63-5g45](https://github.com/advisories/GHSA-7hp6-4w63-5g45) | 2026-10-27 |
 | high | litellm | >= 1.104.0rc1, < 1.104.0rc2 | 1.104.0rc2 | [GHSA-7hp6-4w63-5g45](https://github.com/advisories/GHSA-7hp6-4w63-5g45) | 2026-10-27 |
-| high | vllm | >= 0.7.3, < 0.31.0 | 0.31.0 | [GHSA-gx7p-2j49-hfq4](https://github.com/advisories/GHSA-gx7p-2j49-hfq4) | 2026-10-23 |
 | medium | vllm | >= 0.22.0, < 0.25.0 | 0.25.0 | [GHSA-984c-w4rc-mv87](https://github.com/advisories/GHSA-984c-w4rc-mv87) | 2026-12-16 |
 | medium | open-webui | >= 0.1.124, < 0.12.0 | 0.12.0 | [GHSA-vmv4-587g-282m](https://github.com/advisories/GHSA-vmv4-587g-282m) | 2026-12-10 |
 | medium | vllm | < 0.32.0 | 0.32.0 | [GHSA-8397-8qf6-f2gm](https://github.com/advisories/GHSA-8397-8qf6-f2gm) | 2026-10-28 |
@@ -91,9 +93,6 @@ It is not a full history. A package missing here is not proof that it is safe.
 | medium | litellm | >= 1.65.5, < 1.85.0 | 1.85.0 | [GHSA-hhww-mrg2-969h](https://github.com/advisories/GHSA-hhww-mrg2-969h) | 2026-10-27 |
 | medium | vllm | < 0.32.0 | 0.32.0 | [GHSA-frvg-qw88-hww9](https://github.com/advisories/GHSA-frvg-qw88-hww9) | 2026-10-27 |
 | medium | mlflow | >= 3.12.0rc0, < 3.17.0 | 3.17.0 | [GHSA-2wqp-q3c6-ccj5](https://github.com/advisories/GHSA-2wqp-q3c6-ccj5) | 2026-10-23 |
-| medium | fastmcp | >= 3.0.0, < 3.4.10 | 3.4.10 | [GHSA-7xgj-8392-5q4r](https://github.com/advisories/GHSA-7xgj-8392-5q4r) | 2026-10-23 |
-| medium | fastmcp | >= 4.0.0, < 4.1.2 | 4.1.2 | [GHSA-7xgj-8392-5q4r](https://github.com/advisories/GHSA-7xgj-8392-5q4r) | 2026-10-23 |
-| medium | fastmcp | >= 4.0.0a1, < 4.1.2 | 4.1.2 | [GHSA-vqqp-x5qm-5qp4](https://github.com/advisories/GHSA-vqqp-x5qm-5qp4) | 2026-10-23 |
 | low | vllm | < 0.32.0 | 0.32.0 | [GHSA-vvpg-rrww-wpmh](https://github.com/advisories/GHSA-vvpg-rrww-wpmh) | 2026-10-28 |
 
 ## Newest lists and test tools
@@ -104,13 +103,20 @@ It is not a full history. A package missing here is not proof that it is safe.
 
 ## What changed
 
-From 2026-12-14 to 2026-12-21.
+From 2026-12-15 to 2026-12-22.
 
 New:
 
 - vllm < 0.25.0 (high risk, fixed in 0.25.0, GHSA-v267-gpq6-pvhv)
 - vllm >= 0.22.0, < 0.25.0 (medium risk, fixed in 0.25.0, GHSA-984c-w4rc-mv87)
+- mlflow >= 3.7.0, < 3.18.0 (high risk, fixed in 3.18.0, GHSA-28fh-3wp4-rx6v)
+- transformers < 5.25.0 (high risk, fixed in 5.25.0, GHSA-p9cj-vqc4-6qf6)
+- gradio >= 6.27.0, < 6.32.0 (high risk, fixed in 6.32.0, GHSA-4cx6-qfwr-9vfq)
 
 No longer listed (this does not mean fixed):
 
+- fastmcp >= 3.0.0, < 3.4.10 (medium risk, fixed in 3.4.10, GHSA-7xgj-8392-5q4r)
+- fastmcp >= 4.0.0, < 4.1.2 (medium risk, fixed in 4.1.2, GHSA-7xgj-8392-5q4r)
+- fastmcp >= 4.0.0a1, < 4.1.2 (medium risk, fixed in 4.1.2, GHSA-vqqp-x5qm-5qp4)
+- vllm >= 0.7.3, < 0.31.0 (high risk, fixed in 0.31.0, GHSA-gx7p-2j49-hfq4)
 - vllm < 0.31.0 (medium risk, fixed in 0.31.0, GHSA-p92p-rxj5-7p2x)
