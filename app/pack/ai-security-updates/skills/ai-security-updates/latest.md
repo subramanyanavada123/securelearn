@@ -1,6 +1,6 @@
 # Latest AI software alerts
 
-Checked on: 2026-12-23
+Checked on: 2026-12-24
 
 This is a list of recent alerts for 16 common AI packages: mcp, @modelcontextprotocol/sdk, fastmcp, langchain, langchain-core, langgraph, llama-index, litellm, transformers, vllm, gradio, n8n, flowise, open-webui, mlflow, ray.
 It is not a full history. A package missing here is not proof that it is safe.
@@ -48,18 +48,16 @@ It is not a full history. A package missing here is not proof that it is safe.
 
 ## Newest lists and test tools
 
-- MITRE ATLAS: v2026.11 (2026-11-27)
+- MITRE ATLAS: v2026.12 (2026-12-23)
 - garak: v0.18.0 (2026-12-04)
 - Sigma rules: r2026-07-01 (2026-07-09)
 
 ## What changed
 
-From 2026-12-16 to 2026-12-23.
+From 2026-12-17 to 2026-12-24.
 
 New:
 
-- vllm < 0.25.0 (high risk, fixed in 0.25.0, GHSA-v267-gpq6-pvhv)
-- vllm >= 0.22.0, < 0.25.0 (medium risk, fixed in 0.25.0, GHSA-984c-w4rc-mv87)
 - mlflow >= 3.7.0, < 3.18.0 (high risk, fixed in 3.18.0, GHSA-28fh-3wp4-rx6v)
 - transformers < 5.25.0 (high risk, fixed in 5.25.0, GHSA-p9cj-vqc4-6qf6)
 - gradio >= 6.27.0, < 6.32.0 (high risk, fixed in 6.32.0, GHSA-4cx6-qfwr-9vfq)
@@ -70,4 +68,7 @@ No longer listed (this does not mean fixed):
 - fastmcp >= 4.0.0, < 4.1.2 (medium risk, fixed in 4.1.2, GHSA-7xgj-8392-5q4r)
 - fastmcp >= 4.0.0a1, < 4.1.2 (medium risk, fixed in 4.1.2, GHSA-vqqp-x5qm-5qp4)
 - vllm >= 0.7.3, < 0.31.0 (high risk, fixed in 0.31.0, GHSA-gx7p-2j49-hfq4)
-- vllm < 0.31.0 (medium risk, fixed in 0.31.0, GHSA-p92p-rxj5-7p2x)
+
+Lists and tools:
+
+- MITRE ATLAS: v2026.11 is now v2026.12
