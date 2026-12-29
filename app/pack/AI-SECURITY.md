@@ -45,7 +45,7 @@ If a check fails, try these before fine-tuning: limit what the AI can do, update
 
 # Latest AI software alerts
 
-Checked on: 2026-12-28
+Checked on: 2026-12-29
 
 This is a list of recent alerts for 16 common AI packages: mcp, @modelcontextprotocol/sdk, fastmcp, langchain, langchain-core, langgraph, llama-index, litellm, transformers, vllm, gradio, n8n, flowise, open-webui, mlflow, ray.
 It is not a full history. A package missing here is not proof that it is safe.
@@ -99,20 +99,7 @@ It is not a full history. A package missing here is not proof that it is safe.
 
 ## What changed
 
-From 2026-12-21 to 2026-12-28.
-
-New:
-
-- mlflow >= 3.7.0, < 3.18.0 (high risk, fixed in 3.18.0, GHSA-28fh-3wp4-rx6v)
-- transformers < 5.25.0 (high risk, fixed in 5.25.0, GHSA-p9cj-vqc4-6qf6)
-- gradio >= 6.27.0, < 6.32.0 (high risk, fixed in 6.32.0, GHSA-4cx6-qfwr-9vfq)
-
-No longer listed (this does not mean fixed):
-
-- fastmcp >= 3.0.0, < 3.4.10 (medium risk, fixed in 3.4.10, GHSA-7xgj-8392-5q4r)
-- fastmcp >= 4.0.0, < 4.1.2 (medium risk, fixed in 4.1.2, GHSA-7xgj-8392-5q4r)
-- fastmcp >= 4.0.0a1, < 4.1.2 (medium risk, fixed in 4.1.2, GHSA-vqqp-x5qm-5qp4)
-- vllm >= 0.7.3, < 0.31.0 (high risk, fixed in 0.31.0, GHSA-gx7p-2j49-hfq4)
+From 2026-12-22 to 2026-12-29.
 
 Lists and tools:
 
