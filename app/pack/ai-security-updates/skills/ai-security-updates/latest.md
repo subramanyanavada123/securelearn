@@ -1,6 +1,6 @@
 # Latest AI software alerts
 
-Checked on: 2026-12-30
+Checked on: 2026-12-31
 
 This is a list of recent alerts for 16 common AI packages: mcp, @modelcontextprotocol/sdk, fastmcp, langchain, langchain-core, langgraph, llama-index, litellm, transformers, vllm, gradio, n8n, flowise, open-webui, mlflow, ray.
 It is not a full history. A package missing here is not proof that it is safe.
@@ -54,8 +54,6 @@ It is not a full history. A package missing here is not proof that it is safe.
 
 ## What changed
 
-From 2026-12-23 to 2026-12-30.
+From 2026-12-24 to 2026-12-31.
 
-Lists and tools:
-
-- MITRE ATLAS: v2026.11 is now v2026.12
+Nothing changed.
